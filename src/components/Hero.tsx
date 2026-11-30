@@ -12,7 +12,7 @@ import { tmkImages } from "@/lib/site";
 const SLIDE_DURATION = 6000;
 
 export function Hero() {
-  const { locale, t } = useLanguage();
+  const { t } = useLanguage();
   const { openContactPopup } = useContactPopup();
   const ref = useRef<HTMLElement>(null);
   const [slideIndex, setSlideIndex] = useState(0);
@@ -32,12 +32,6 @@ export function Hero() {
     return () => window.clearInterval(timer);
   }, [slides.length]);
 
-  const [titleLead, titleRest] = (() => {
-    const idx = t.hero.title.indexOf(":");
-    if (idx === -1) return [t.hero.title, ""];
-    return [t.hero.title.slice(0, idx + 1).trim(), t.hero.title.slice(idx + 1).trim()];
-  })();
-
   return (
     <section id="top" ref={ref} className="relative min-h-[100svh] overflow-hidden">
       <div className="absolute inset-0">
@@ -55,7 +49,7 @@ export function Hero() {
           >
             <Image
               src={slides[slideIndex]}
-              alt=""
+              alt={t.hero.slideAlts[slideIndex] ?? ""}
               fill
               priority={slideIndex === 0}
               className="object-cover"
@@ -72,13 +66,12 @@ export function Hero() {
       >
         <TildaIn style="fadeindown" speed="title" delay={0.2} mode="load">
           <h1 className="hero-title max-w-[850px] text-[1.625rem] font-medium uppercase leading-[1.15] text-white min-[400px]:text-[2rem] min-[400px]:leading-[35.2px] sm:text-[2.5rem] lg:font-normal lg:leading-[1.1]">
-            {locale === "ru" ? (
-              <>Создаём ценность<br />в ключевых отраслях:<br />от недвижимости<span className="hidden sm:inline"> </span><br className="sm:hidden" />до IT</>
-            ) : locale === "kz" ? (
-              <>Негізгі салаларда<br />құн жасаймыз:<br />мүліктен IT-ге дейін</>
-            ) : (
-              <>{titleLead}{titleRest ? <><br />{titleRest}</> : null}</>
-            )}
+            {t.hero.titleLines.map((line, index) => (
+              <span key={line}>
+                {index > 0 && <>{" "}<br /></>}
+                {line}
+              </span>
+            ))}
           </h1>
         </TildaIn>
         <TildaIn style="zoomin" speed="text" delay={0.35} mode="load" className="hero-subtitle-wrap mt-4 max-w-[550px] min-[400px]:mt-[22px] sm:mt-8">

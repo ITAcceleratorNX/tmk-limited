@@ -2,9 +2,16 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { getClientIp, rateLimit } from "@/lib/rate-limit";
 
-/** Only server-side — never exposed to the client. */
-const RECIPIENT =
-  process.env.CONTACT_TO?.trim() || "tokpanov.k@tmk-limited.com";
+const IS_STAGING = process.env.NEXT_PUBLIC_SITE_ENV === "staging";
+
+/**
+ * Only server-side — never exposed to the client.
+ * On the staging copy leads go to CONTACT_TEST_TO only (never the work mailbox), subject prefixed «[ТЕСТ]».
+ */
+const RECIPIENT = IS_STAGING
+  ? process.env.CONTACT_TEST_TO?.trim()
+  : process.env.CONTACT_TO?.trim() || "tokpanov.k@tmk-limited.com";
+const SUBJECT_PREFIX = IS_STAGING ? "[ТЕСТ] " : "";
 
 interface ContactPayload {
   name?: string;
@@ -87,6 +94,11 @@ export async function POST(request: Request) {
     const locale = body.locale === "en" || body.locale === "kz" ? body.locale : "ru";
     const text = formatLead({ name, phone, email, message, company, locale, ip });
 
+    if (!RECIPIENT) {
+      console.error("[contact-form] CONTACT_TEST_TO is not set on staging — lead not sent");
+      return fail(500);
+    }
+
     const host = process.env.SMTP_HOST;
     const port = Number(process.env.SMTP_PORT || 587);
     const user = process.env.SMTP_USER;
@@ -114,7 +126,7 @@ export async function POST(request: Request) {
       to: RECIPIENT,
       // No BCC / no copy to the visitor — only the recipient above is notified
       replyTo: email,
-      subject: `TMK Limited — заявка от ${name}`,
+      subject: `${SUBJECT_PREFIX}TMK Limited — заявка от ${name}`,
       text,
     });
 

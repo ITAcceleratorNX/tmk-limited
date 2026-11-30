@@ -1,15 +1,58 @@
 import type { Translations } from "./types";
-import { tmkImages } from "../site";
+import { companyLinks, tmkImages } from "../site";
 
+/** DRAFT translation — final EN texts come from the SEO specialist after the RU version is approved. */
 export const en: Translations = {
   meta: {
-    title: "TMK Limited — creating value across key industries",
-    description:
-      "TMK Limited unites key industries — from real estate to agrotech — creating integrated business solutions.",
+    home: {
+      title: "TMK Limited - Almaty holding: real estate, IT, marketing",
+      description:
+        "Kazakhstan holding TMK Limited: Workflow office rental, Extra Space storage, TMK TechnoHorizon IT solutions and Qaitadan marketing.",
+    },
+    about: {
+      title: "About TMK Limited: business lines, mission, company details",
+      description:
+        "TMK Limited LLP is a Kazakhstan holding based in Almaty: what we do, mission and values, holding companies and legal details.",
+    },
+    projects: {
+      title: "TMK Limited holding companies",
+      description:
+        "Workflow, Valar Group / Extra Space, TMK TechnoHorizon and Qaitadan Creative Partners: what each TMK Limited company does.",
+    },
+    workflow: {
+      title: "Office rental in Almaty - Workflow by TMK Limited",
+      description:
+        "Office, serviced office or turnkey office in Time Square, Venus, Koktem Towers and Koktem Grand business centers. Find an office at tmk-workflow.kz.",
+    },
+    valar: {
+      title: "Storage in Almaty - Extra Space by Valar Group",
+      description:
+        "Extra Space is a Valar Group brand: personal storage units from 2 to 100 m², cloud storage and luggage storage in Almaty. 24/7 access, online booking.",
+    },
+    technohorizon: {
+      title: "TMK TechnoHorizon - IT solutions for business",
+      description:
+        "Websites, platforms, mobile apps, automation and AI for business. Cases: Workflow, Extra Space, FIZTEX. A TMK Limited holding company.",
+    },
+    qaitadan: {
+      title: "Qaitadan Creative Partners - creative and production",
+      description:
+        "Creative concepts, strategy, scripts, production, digital communications and marketing. A TMK Limited holding company.",
+    },
+    contacts: {
+      title: "TMK Limited contacts - Almaty, 10/1 Elebekov St.",
+      description:
+        "Phone, e-mail, office address and legal details of TMK Limited in Almaty. Leave a request and we will contact you during business hours.",
+    },
+    policy: {
+      title: "Privacy Policy - TMK Limited",
+      description:
+        "How TMK Limited collects, uses and protects personal data of site visitors: request form, cookies and web analytics.",
+    },
   },
   nav: {
-    home: "Main",
-    about: "About us",
+    home: "Home",
+    about: "About",
     projects: "Projects",
     services: "Services",
     partners: "Partners",
@@ -17,282 +60,459 @@ export const en: Translations = {
     contactUs: "Contact us",
     menu: "Menu",
     close: "Close",
+    policy: "Privacy Policy",
   },
   hero: {
-    title: "Creating value across key industries: from real estate to IT",
+    title: "Creating value in key industries: from real estate to IT",
+    titleLines: ["Creating value", "in key industries:", "from real estate to IT"],
     subtitle:
-      "TMK Limited unites key industries — from real estate to agrotech — creating integrated business solutions.",
+      "TMK Limited is a Kazakhstan holding: commercial real estate, IT solutions and marketing. We operate in Almaty and Astana.",
     cta: "Leave a request",
+    slideAlts: ["Office buildings, view from below", "Film crew on set", "", "", ""],
   },
   about: {
     label: "About us",
-    heading: "TMK Limited is a diversified holding",
+    headingMuted: "TMK Limited is a",
+    headingRest: "diversified holding",
     description:
-      "Operating across various sectors of the economy. One of our key areas is commercial real estate — leasing and managing office and warehouse spaces with high-quality infrastructure solutions. Beyond real estate, TMK Limited actively develops:",
+      "Operating across several sectors of the economy. One of our core lines is commercial real estate: we lease and manage office and storage space, providing clients with high-quality infrastructure. We operate in Almaty and Astana.",
+    developLabel: "Beyond real estate, TMK Limited actively develops:",
+    tags: ["IT development", "Digital marketing and production"],
     missionLabel: "Our mission",
     missionText:
-      "We create integrated solutions focused on economic growth, technological development and innovation, implementing strategic projects in line with international business standards.",
-    missionTags: [
-      "Construction",
-      "Investment fund",
-      "Drilling",
-      "Digital marketing & production",
-      "IT development",
-    ],
+      "We create integrated solutions aimed at economic growth, technological development and innovation, delivering strategic projects in line with international business standards.",
     readMore: "Read more about the company",
+    imageAlt: "TMK Limited office",
   },
   directions: {
     label: "Our services",
-    heading: "Our key business areas:",
+    heading: "Our key business lines:",
     items: [
       {
         id: "real-estate",
         title: "Commercial real estate",
         bullets: [
-          "Leasing and management of modern office spaces with full infrastructure and service support;",
-          "Development and optimization of properties to increase efficiency and profitability;",
-          "Warehouse solutions for logistics, e-commerce and industry.",
+          "Office rental in Almaty and Astana business centers: office, serviced office, turnkey office - Workflow;",
+          "Storage in Almaty: personal units, cloud storage, luggage storage - Extra Space, a Valar Group brand.",
         ],
         brands: [
-          { name: "Valar Group", projectId: "valar" },
-          { name: "Workflow", projectId: "workflow" },
+          {
+            name: "Workflow",
+            page: "workflow",
+            external: { label: companyLinks.workflow.siteLabel, href: companyLinks.workflow.site, company: "workflow" },
+          },
+          {
+            name: "Valar Group / Extra Space",
+            page: "valar",
+            external: { label: companyLinks.extraspace.siteLabel, href: companyLinks.extraspace.site, company: "extraspace" },
+          },
         ],
         image: tmkImages.directions.realEstate,
+        imageAlt: "Commercial real estate",
         panelSide: "left",
         panelVariant: "white",
-      },
-      {
-        id: "agriculture",
-        title: "Agriculture",
-        bullets: [
-          "Investment in modern agrotechnologies for sustainable production;",
-          "Development of innovative agribusiness solutions for food security and export.",
-        ],
-        brands: [{ name: "KazAgris Ventures", projectId: "kazagris" }],
-        image: tmkImages.directions.agriculture,
-        panelSide: "right",
-        panelVariant: "gold",
-      },
-      {
-        id: "construction",
-        title: "Construction & drilling",
-        bullets: [
-          "High-quality projects with advanced engineering solutions;",
-          "Sustainable and cost-effective development strategies.",
-        ],
-        brands: [
-          { name: "Kazakhstan Grand Constructions LLP" },
-          { name: "Kaz innotech" },
-          { name: "Tm-3Ki", projectId: "tm3ki" },
-        ],
-        image: tmkImages.directions.construction,
-        panelSide: "left",
-        panelVariant: "navy",
       },
       {
         id: "it",
         title: "IT",
         bullets: [
-          "IT solutions for warehouse, logistics, office infrastructure and HoReCa;",
-          "Smart technology integration for productivity and operational efficiency.",
+          "Websites, platforms, mobile apps, automation and AI for business;",
+          "The Workflow platform and app for office tenants.",
         ],
-        brands: [{ name: "TMK TechnoHorizon LLP", projectId: "technohorizon" }],
+        brands: [
+          {
+            name: "TMK TechnoHorizon",
+            page: "technohorizon",
+            external: {
+              label: companyLinks.technohorizon.siteLabel,
+              href: companyLinks.technohorizon.site,
+              company: "technohorizon",
+            },
+          },
+        ],
         image: tmkImages.directions.telecom,
-        panelSide: "right",
-        panelVariant: "white",
-      },
-      {
-        id: "marketing",
-        title: "Digital marketing & content production",
-        bullets: [
-          "Full-cycle digital agency with a professional production studio;",
-          "Social media, commercial content and advertising campaigns;",
-          "Films, commercials and corporate video production.",
-        ],
-        brands: [{ name: "Qaitadan Creative Partners", projectId: "qaitadan" }],
-        image: tmkImages.directions.marketing,
-        panelSide: "left",
-        panelVariant: "gold",
-      },
-      {
-        id: "logistics",
-        title: "Logistics",
-        bullets: [
-          "Comprehensive logistics solutions;",
-          "Supply chain management and freight routing;",
-          "Transparency and optimization guaranteed at every stage of transport.",
-        ],
-        brands: [{ name: "Streamline Logistics", projectId: "streamline" }],
-        image: tmkImages.directions.logistics,
+        imageAlt: "IT solutions",
         panelSide: "right",
         panelVariant: "navy",
       },
       {
-        id: "horeca",
-        title: "HoReCa",
+        id: "marketing",
+        title: "Digital marketing and content production",
         bullets: [
-          "Coffee shop network in business centers and catering for meetings, shoots and events;",
-          "Gastronomy project focused on corporate dining and event service;",
-          "Consistent quality, reliable logistics and high service standards.",
+          "Full-cycle digital agency with a professional production studio;",
+          "Social media management, commercial content and advertising campaigns;",
+          "Films, commercials and corporate video production.",
         ],
-        brands: [{ name: "Table 61", projectId: "horeca" }],
-        image: tmkImages.directions.horeca,
+        brands: [
+          {
+            name: "Qaitadan Creative Partners",
+            page: "qaitadan",
+            external: { label: "Instagram", href: companyLinks.qaitadan.site, company: "qaitadan" },
+          },
+        ],
+        image: tmkImages.directions.marketing,
+        imageAlt: "Digital marketing and production",
         panelSide: "left",
-        panelVariant: "white",
+        panelVariant: "gold",
       },
     ],
   },
   partners: {
     label: "Partners",
     heading: "Our partners",
-    hint: "Scroll to see more",
   },
-  completedDirections: {
+  completed: {
     label: "Completed projects",
     heading: "Completed projects",
+    items: [
+      "Streamline Logistics - freight and warehouse logistics",
+      "KazAgris Ventures - beef cattle farm",
+      "TM-3KI Drilling - drilling for solid minerals",
+      "Qazconnect Telecom - internet and digital communications",
+      "Table 61 - coffee shops in business centers and catering",
+      "Kazakhstan Grand Constructions - construction",
+      "Kaz innotech",
+    ],
   },
-  completedProjects: {
+  projectsPage: {
     label: "Projects",
     heading: "Projects",
-    items: [
+    cards: [
       {
-        id: "technohorizon",
-        title: "TMK TechnoHorizon LLP",
-        excerpt:
-          "A resident company of the Astana International Financial Centre (AIFC), specializing in IT solutions for warehouse, logistics, office infrastructure and HoReCa.",
-      },
-      {
-        id: "workflow",
+        page: "workflow",
         title: "Workflow",
-        excerpt:
-          "A company providing next-generation serviced offices. We offer fully ready-to-work spaces: from individual offices.",
+        text: "Office rental in Almaty and Astana business centers: classic office, serviced office and turnkey office.",
+        image: "/images/tmk/projects/workflow.jpg",
+        imageAlt: "Workflow office",
       },
       {
-        id: "horeca",
-        title: "Table 61 Catering",
-        excerpt:
-          "A gastronomy project combining a coffee shop network in business centers with catering for events.",
+        page: "valar",
+        title: "Valar Group / Extra Space",
+        text: "Extra Space is a Valar Group brand: personal storage units, cloud storage and luggage storage in Almaty.",
+        image: "/images/tmk/extraspace/02.jpg",
+        imageAlt: "Extra Space storage",
       },
       {
-        id: "valar",
-        title: "Valar Group",
-        excerpt:
-          "We lease classic storage rooms for individuals and businesses, as well as cloud storage with remote management and on-demand delivery.",
+        page: "technohorizon",
+        title: "TMK TechnoHorizon",
+        text: "Websites, platforms, mobile apps, automation and AI for business. AIFC participant.",
+        image: "/images/tmk/directions/telecom.jpg",
+        imageAlt: "TMK TechnoHorizon IT solutions",
       },
       {
-        id: "qazconnect",
-        title: "Qazconnect Telecom",
-        excerpt:
-          "A telecommunications company providing modern internet and digital connectivity solutions for private and corporate clients.",
-      },
-      {
-        id: "tm3ki",
-        title: "TM-3KI Drilling LLP",
-        excerpt:
-          "A Kazakhstan company specializing in drilling works for solid minerals.",
-      },
-      {
-        id: "qaitadan",
+        page: "qaitadan",
         title: "Qaitadan Creative Partners",
-        excerpt:
-          "A full cycle of creative solutions: from idea and visual concept to production, digital communications and marketing.",
-      },
-      {
-        id: "kazagris",
-        title: "KazAgris Ventures",
-        excerpt:
-          "A modern farm specializing in beef cattle breeding and premium meat production.",
-      },
-      {
-        id: "streamline",
-        title: "Streamline Logistics",
-        excerpt:
-          "A logistics company specializing in freight transportation, warehouse logistics and supply chain management.",
+        text: "Full-cycle creative solutions: from idea and visual concept to production, digital communications and marketing.",
+        image: "/images/tmk/directions/marketing.jpg",
+        imageAlt: "Qaitadan Creative Partners production",
       },
     ],
   },
+  aboutPage: {
+    titleLines: ["About", "TMK Limited LLP"],
+    mission: "We build the future by investing in ideas, people and companies that grow with us",
+    whatWeDo: {
+      label: "Business lines",
+      heading: "What the holding does",
+      items: [
+        [
+          "Commercial real estate - office rental by ",
+          { text: "Workflow", page: "workflow" },
+          " and storage by ",
+          { text: "Extra Space (Valar Group)", page: "valar" },
+          ".",
+        ],
+        ["IT - websites, platforms, apps and automation by ", { text: "TMK TechnoHorizon", page: "technohorizon" }, "."],
+        ["Marketing and production - creative agency ", { text: "Qaitadan Creative Partners", page: "qaitadan" }, "."],
+        ["We operate in Almaty and Astana."],
+      ],
+    },
+    numbers: {
+      label: "Numbers",
+      heading: "In numbers",
+      items: [
+        { value: "350,000+ m²", label: "under management" },
+        { value: "100+", label: "clients and tenants" },
+        { value: "100+", label: "projects" },
+        { value: "6 countries", label: "Kazakhstan, Uzbekistan, Lithuania, Germany, Poland, UAE" },
+      ],
+    },
+    values: {
+      label: "Values",
+      heading: "Our company values",
+      valueWord: "Value",
+      items: [
+        { title: "Efficiency", text: "We simplify processes and improve results." },
+        { title: "Innovation", text: "We bring technology into every project." },
+        { title: "Customer focus", text: "We create comfort and reliability for partners." },
+        { title: "Responsibility", text: "We act transparently and sustainably." },
+        { title: "Flexibility", text: "We adapt quickly to tasks and the market." },
+        { title: "Team", text: "We unite experience and ambition for shared growth." },
+      ],
+    },
+    philosophy: {
+      label: "Our philosophy",
+      headingBefore: "We build partnerships based on ",
+      headingGold: "trust, honesty",
+      headingAfter: " and shared growth.",
+      text: "Every project is an opportunity to create lasting value together. We immerse ourselves in our clients' goals and build a path forward through openness, strategic thinking and results.",
+    },
+    billboardAlt: "Billboard with the TMK Limited LLP logo",
+  },
+  requisites: {
+    label: "Company details",
+    heading: "Company details",
+    legalName: "TMK LIMITED LLP",
+    binLabel: "BIN",
+    legalAddressLabel: "Legal address",
+    legalAddress: "10 Elebekov St., Medeu district, Almaty",
+    officeLabel: "Office",
+    office: "10/1 Elebekov St., Almaty",
+  },
+  contactsPage: {
+    addressLine: "10/1 Elebekov St., 050051",
+    workflowLabel: "Workflow",
+    workflowHeading: "Workflow office rental",
+    instagramLabel: "Instagram",
+  },
+  company: {
+    aboutLabel: "About us",
+    aboutHeading: "About the company",
+  },
+  companies: {
+    workflow: {
+      name: "Workflow",
+      intro: "Office rental in Almaty and Astana business centers: classic office, serviced office and turnkey office.",
+      heroImage: "/images/tmk/projects/workflow.jpg",
+      aboutImage: "/images/tmk/projects/workflow-body.jpg",
+      aboutAlt: "Workflow office",
+      cta: { label: "Find an office", href: companyLinks.workflow.site, company: "workflow" },
+      aboutParagraphs: [
+        "Workflow provides next-generation serviced offices.",
+        "The rent includes all core services: 24/7 security, professional cleaning, maintenance (plumbing and electrics) and access to a fully equipped kitchen with coffee and tea.",
+        "Workflow is about comfort, flexibility and an efficient workplace without unnecessary costs.",
+      ],
+      blocks: [
+        {
+          label: "Our services",
+          heading: "Our services",
+          items: [
+            { title: "Smart Office for rent", text: "Rent a fully ready workspace and move in the same day." },
+            {
+              title: "Smart equipment",
+              text: "Smart locks with remote access, adjustable lighting, modern furniture and a comfortable climate.",
+            },
+          ],
+        },
+        {
+          label: "Formats",
+          heading: "Office formats",
+          items: [
+            { title: "Office", text: "A classic office in a business center: area and floor to match your team." },
+            {
+              title: "Serviced office",
+              text: "A ready space with furniture, infrastructure and service - move in faster.",
+            },
+            { title: "Turnkey office", text: "Selection, layout and preparation of the space for your business needs." },
+          ],
+        },
+      ],
+      form: true,
+    },
+    valar: {
+      name: "Valar Group / Extra Space",
+      intro: "Extra Space is a Valar Group brand: personal and cloud storage service in Almaty.",
+      heroImage: "/images/tmk/projects/valar-hero.jpg",
+      aboutImage: "/images/tmk/projects/valar-body.jpg",
+      aboutAlt: "Extra Space storage",
+      cta: { label: "Go to extraspace.kz", href: companyLinks.extraspace.site, company: "extraspace" },
+      aboutParagraphs: [
+        "We rent classic storage rooms to individuals and companies, and offer cloud storage with remote management and on-demand delivery.",
+      ],
+      blocks: [
+        {
+          label: "Our services",
+          heading: "Storage formats",
+          items: [
+            { title: "Personal storage", text: "A personal unit with self-service 24/7 access." },
+            { title: "Cloud storage", text: "Storage without renting a separate unit: items are returned on request." },
+            { title: "Luggage storage", text: "Suitcases, bags and small items for 1 day to 2 weeks." },
+          ],
+          note: "Units from 2 to 100 m², temperature and humidity control, video surveillance, online booking.",
+        },
+      ],
+      form: false,
+    },
+    technohorizon: {
+      name: "TMK TechnoHorizon",
+      intro:
+        "Websites, platforms, mobile apps, automation and AI for business needs. Participant of the Astana International Financial Centre (AIFC).",
+      heroImage: "/images/tmk/projects/technohorizon-hero.jpg",
+      aboutImage: "/images/tmk/projects/technohorizon-body.jpg",
+      aboutAlt: "TMK TechnoHorizon team",
+      cta: { label: "TMK TechnoHorizon website", href: companyLinks.technohorizon.site, company: "technohorizon" },
+      aboutParagraphs: [
+        "We build technology products that automate processes, improve operational efficiency and make management transparent. Our solutions fit modern business needs and integrate into existing company ecosystems.",
+        "TMK TechnoHorizon focuses on practical, scalable and flexible IT projects that simplify the management of space, resources and logistics flows.",
+      ],
+      blocks: [
+        {
+          label: "Our advantages",
+          heading: "Our advantages",
+          items: [
+            { title: "Innovation", text: "Smart IT solutions for your office and warehouse." },
+            { title: "Uniqueness", text: "Software to manage your office and warehouse." },
+            { title: "AIFC participants", text: "The company is a participant of the Astana International Financial Centre." },
+          ],
+        },
+        {
+          label: "Services",
+          heading: "Services",
+          items: [
+            { title: "Digital audit", text: "We find where digital loses customers and efficiency, and what to fix first." },
+            { title: "Digital product development", text: "Websites, platforms and apps to attract and serve customers." },
+            {
+              title: "Integrations and automation",
+              text: "We connect services, data and processes into one system to remove manual work.",
+            },
+            { title: "AI solutions", text: "We embed AI where it removes routine and speeds up the team." },
+          ],
+        },
+        {
+          label: "Cases",
+          heading: "Cases",
+          items: [
+            {
+              title: "Workflow",
+              text: "Platform and app for service requests: handling one request went down from 30 to 5 minutes.",
+            },
+            {
+              title: "Extra Space",
+              text: "Website and storage map connected to CRM, payments and e-documents: 5-6 online requests a day instead of 2-3, unprocessed requests down from 5% to 1%.",
+            },
+            { title: "FIZTEX", text: "A school platform: up to 50% less routine for teachers." },
+          ],
+          note: "Other projects include Narxoz Business School and Oi-Qaragai.",
+        },
+      ],
+      form: true,
+    },
+    qaitadan: {
+      name: "Qaitadan Creative Partners",
+      intro:
+        "Full-cycle creative solutions: from idea and visual concept to production, digital communications and marketing.",
+      heroImage: "/images/tmk/projects/qaitadan-hero.png",
+      aboutImage: "/images/tmk/projects/qaitadan-body.jpg",
+      aboutAlt: "Qaitadan Creative Partners shoot",
+      cta: { label: "Qaitadan Instagram", href: companyLinks.qaitadan.site, company: "qaitadan" },
+      aboutParagraphs: [
+        "A team of strategists, creatives and digital specialists creating strong communications and bold visual solutions.",
+        "We develop creative concepts, strategies and scripts, and create visual and digital products that work for business and make people love the brand.",
+      ],
+      stats: [
+        { value: "100+", label: "Clients" },
+        { value: "5 offices", label: "Astana, Almaty, Tashkent, Dushanbe, Istanbul" },
+        { value: "~100", label: "Specialists with 5+ years of experience" },
+      ],
+      blocks: [
+        {
+          label: "Our services",
+          heading: "Our services",
+          items: [
+            {
+              title: "Full cycle",
+              text: "From idea and visual concept to production, digital communications and marketing.",
+            },
+            {
+              title: "Development",
+              text: "Creative concepts, strategic communications, scripts, visual and digital products.",
+            },
+            {
+              title: "Support",
+              text: "After the project we respond quickly to new client tasks and are ready to scale the project.",
+            },
+          ],
+        },
+      ],
+      form: true,
+    },
+  },
+  workflow: {
+    offices: {
+      label: "Locations",
+      heading: "Locations",
+      classLabel: "Class",
+      visualization: "rendering",
+      siteLink: "More at tmk-workflow.kz",
+      callLink: "Call Workflow",
+      openGallery: "View photos",
+      photoBy: "Photo",
+      photos: "photos",
+      prev: "Previous photo",
+      next: "Next photo",
+    },
+    app: {
+      label: "App",
+      heading: "App for tenants",
+      text: "In the Workflow app, tenant employees book meeting rooms, request cleaning and maintenance, control lights and other office devices (where connected) and ask an AI chat. Access is granted by the company administrator.",
+      appStore: "App Store",
+      developedBy: ["The app was developed by ", { text: "TMK TechnoHorizon", page: "technohorizon" }],
+    },
+    contact: {
+      label: "Contacts",
+      heading: "Contact Workflow",
+      phoneLabel: "Phone",
+      instagramLabel: "Instagram",
+    },
+  },
+  extraspacePhotos: {
+    label: "Photos",
+    heading: "Extra Space storage photos",
+  },
   contact: {
     title: "Leave a request",
-    description:
-      "Fill in your details and we will contact you to clarify all the details.",
+    description: "Fill in your details and we will contact you to clarify everything.",
     addressLabel: "Address",
-    addressLine1: "Almaty, Kazakhstan,",
+    addressLine1: "Kazakhstan, Almaty,",
     addressLine2: "10/1 Elebekov St.",
     hoursLabel: "Working hours",
-    hoursTime: "9:00 AM – 6:00 PM",
-    hoursDays: "Weekdays (Mon–Fri)",
+    hoursTime: "9:00 - 18:00",
+    hoursDays: "Weekdays (Mon-Fri)",
     mapTitle: "Almaty map",
     altContact: "Or contact us in any convenient way:",
     footerContact: "Contact us",
     form: {
       name: "Your name",
-      email: "Enter E-mail",
+      company: "Company name",
+      email: "Enter e-mail",
       message: "Describe your request",
-      submit: "Submit",
+      submit: "Send request",
       privacyPrefix: "I agree to the terms of the",
       privacyLink: "Privacy Policy",
       success: "Request sent. We will contact you shortly.",
-      error: "Failed to send request. Please try again later.",
-      rateLimit: "Too many attempts. Please wait a minute and try again.",
-      invalidPhone: "Enter a full phone number (10 digits).",
+      error: "Could not send the request. Please try again later.",
+      rateLimit: "Too many attempts. Wait a minute and try again.",
+      invalidPhone: "Enter the full phone number (10 digits).",
     },
   },
   footer: {
-    copyright: "Copyright © 2024",
     privacy: "Privacy Policy",
     backHome: "Back to home",
     hoursLabel: "Working hours",
+    cookieSettings: "Cookie settings",
   },
-  projectPages: {
-    kazagris: {
-      heroTitle: "KazAgris Ventures",
-      label: "About us",
-      heading: "KazAgris Ventures",
-      description: [
-        "A modern farm specializing in beef cattle breeding and premium meat production.",
-        "We create a closed cycle: from eco-friendly pastures to restaurant-grade dry-aged steaks.",
-      ],
-      missionLabel: "Our mission",
-      mission:
-        "Bring the taste of real meat back to the Kazakh market and prove local products can meet global standards.",
-      stats: [
-        { value: "3000", label: "Total cattle headcount" },
-        { value: "20,000", label: "Hectares of pasture land" },
-        { value: "150,000", label: "Kg of Black Angus annually" },
-      ],
-      servicesLabel: "Our services",
-      servicesHeading: "What we offer:",
-      services: [
-        "Natural meat without hormones and antibiotics",
-        "Dry-aged steaks 21–45 days",
-        "Quality control at every stage — from field to packaging",
-        "Products for HoReCa and gourmets",
-      ],
-    },
-    horeca: {
-      heroTitle: "Table 61 Catering",
-      label: "About us",
-      heading: "Table 61 Catering",
-      description: [
-        "A gastronomy project combining coffee shops in business centers and event catering services.",
-        "The first location opened at Yandex offices. Table 61 is about thoughtful approach, attention to detail and professionalism.",
-      ],
-      missionLabel: "Our mission",
-      mission:
-        "Coffee shops + catering for offices, events and businesses with flexible solutions and premium quality.",
-      stats: [
-        { value: "10+", label: "Planned locations by 2025" },
-        { value: "1", label: "Coffee shop at Yandex office" },
-        { value: "24/7", label: "Flexible event catering" },
-      ],
-      servicesLabel: "Our services",
-      servicesHeading: "Our services",
-      services: [
-        "Coffee, fresh pastries, light breakfasts and lunches in business centers",
-        "Catering for corporate events and film sets",
-        "Custom orders and branded packaging for events",
-        "City delivery by prior arrangement",
-      ],
-    },
+  cookie: {
+    label: "Cookie consent",
+    textBefore:
+      "We use cookies and analytics services (Yandex Metrica and Google Analytics) to understand how visitors use the site. Learn more in the ",
+    linkText: "Privacy Policy",
+    textAfter: ".",
+    accept: "Accept",
+    decline: "Decline",
+  },
+  notFound: {
+    title: "Page not found",
+    text: "The page you requested does not exist or has been moved.",
+    back: "Back to home",
   },
 };

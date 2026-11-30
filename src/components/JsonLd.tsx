@@ -1,32 +1,15 @@
-"use client";
-
-import { useLanguage } from "@/components/LanguageProvider";
-import { siteConfig } from "@/lib/site";
-
-export function JsonLd() {
-  const { locale, t } = useLanguage();
-
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteConfig.name,
-    url: siteConfig.url,
-    email: siteConfig.email,
-    telephone: siteConfig.phoneDisplay,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Almaty",
-      addressCountry: "KZ",
-      streetAddress: siteConfig.address[locale],
-    },
-    description: t.meta.description,
-    areaServed: ["KZ", "International"],
-  };
-
+/** Server-rendered JSON-LD (visible to bots that do not run JavaScript). */
+export function JsonLd({ data }: { data: object | object[] }) {
+  const items = Array.isArray(data) ? data : [data];
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
+    <>
+      {items.map((item, index) => (
+        <script
+          key={index}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, "\\u003c") }}
+        />
+      ))}
+    </>
   );
 }

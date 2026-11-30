@@ -1,13 +1,19 @@
 export const siteConfig = {
   name: "TMK Limited",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://tmk-limited.com",
+  /** Canonical origin. Staging keeps the production origin so canonical tags match the main site. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://tmk-limited.com").replace(/\/$/, ""),
   email: "tokpanov.k@tmk-limited.com",
   phone: "+77017771881",
   phoneDisplay: "+7 (701) 777-18-81",
-  address: {
-    ru: "Казахстан, г. Алматы, ул. Елебекова 10/1",
-    en: "10/1 Elebekov St., Almaty, Kazakhstan",
-    kz: "Қазақстан, Алматы қ., Елебеков көш. 10/1",
+  phoneSchema: "+7 701 777 18 81",
+  whatsapp: "https://wa.me/77017771881",
+  instagram: "https://www.instagram.com/tmk_limited/",
+  instagramHandle: "@tmk_limited",
+  postalCode: "050051",
+  legal: {
+    name: "ТОО «TMK LIMITED LLP»",
+    nameLatin: "TMK LIMITED LLP",
+    bin: "210840005072",
   },
   /** Same coords as tmk-limited.com Tilda map marker */
   map: {
@@ -15,6 +21,24 @@ export const siteConfig = {
     lat: 43.229373,
     zoom: 14,
   },
+};
+
+/** External sites of the holding companies (click_company_site). */
+export const companyLinks = {
+  workflow: { site: "https://tmk-workflow.kz/", siteLabel: "tmk-workflow.kz" },
+  extraspace: { site: "https://extraspace.kz/", siteLabel: "extraspace.kz" },
+  technohorizon: { site: "https://tmk-technohorizon.kz/", siteLabel: "tmk-technohorizon.kz" },
+  qaitadan: { site: "https://www.instagram.com/qaitadan/", siteLabel: "Instagram" },
+} as const;
+
+export type CompanyKey = keyof typeof companyLinks;
+
+export const workflowContacts = {
+  phone: "+77009737138",
+  phoneDisplay: "+7 700 973 7138",
+  instagram: "https://www.instagram.com/workflow.kz/",
+  instagramHandle: "@workflow.kz",
+  appStore: "https://apps.apple.com/us/app/workflow/id6759451937",
 };
 
 const badge = "/images/tmk/contact/badge.svg";
@@ -37,15 +61,7 @@ export const tmkImages = {
   },
   directions: {
     realEstate: "/images/tmk/directions/real-estate.jpg",
-    agriculture: "/images/tmk/directions/agriculture.jpg",
-    construction: "/images/tmk/directions/construction.jpg",
     telecom: "/images/tmk/directions/telecom.jpg",
     marketing: "/images/tmk/directions/marketing.jpg",
-    logistics: "/images/tmk/directions/logistics.png",
-    horeca: "/images/tmk/directions/horeca.jpg",
-  },
-  projects: {
-    kazagris: "/images/tmk/projects/kazagris.jpg",
-    horeca: "/images/tmk/projects/horeca.jpg",
   },
 } as const;

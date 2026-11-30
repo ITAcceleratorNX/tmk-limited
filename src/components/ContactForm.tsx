@@ -2,16 +2,14 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { PhoneInput } from "@/components/PhoneInput";
-import { leadFormParams, track } from "@/lib/analytics";
-import { localizedHref } from "@/lib/i18n";
+import { analyticsProject, track } from "@/lib/analytics";
+import { pagePath } from "@/lib/i18n";
 
 export function ContactForm({ includeCompany = false, popup = false }: { includeCompany?: boolean; popup?: boolean }) {
-  const { locale, t } = useLanguage();
-  const pathname = usePathname();
+  const { locale, page, t } = useLanguage();
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState(t.contact.form.error);
 
@@ -36,7 +34,7 @@ export function ContactForm({ includeCompany = false, popup = false }: { include
         setStatus("error");
         return;
       }
-      track("lead_form", leadFormParams(pathname));
+      track("lead_form", { page: window.location.pathname, project: analyticsProject(page), lang: locale });
       form.reset();
       setStatus("success");
     } catch {
@@ -80,7 +78,7 @@ export function ContactForm({ includeCompany = false, popup = false }: { include
           {includeCompany && (
             <input
               name="company"
-              placeholder="Название компании"
+              placeholder={t.contact.form.company}
               className={`form-input ${popup ? "!h-[50px] !py-0 !text-[14px]" : ""}`}
             />
           )}
@@ -133,12 +131,11 @@ export function ContactForm({ includeCompany = false, popup = false }: { include
               name="privacy"
               value="yes"
               required
-              defaultChecked
               className={popup ? "mt-0 h-[19px] w-[19px] shrink-0 accent-black" : "mt-1"}
             />
             <span>
               {t.contact.form.privacyPrefix}{" "}
-              <Link href={localizedHref("/policy/ru", locale)} className="text-navy underline hover:text-gold">
+              <Link href={pagePath("policy", locale)} className="text-navy underline hover:text-gold">
                 {t.contact.form.privacyLink}
               </Link>
             </span>

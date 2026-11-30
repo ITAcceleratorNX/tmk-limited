@@ -27,8 +27,8 @@ function PartnerCard({
   duplicate?: boolean;
 }) {
   return (
-    <div
-      className="flex h-[100px] w-[168px] shrink-0 items-center justify-center bg-white px-4 min-[400px]:h-[120px] min-[400px]:w-[200px] sm:h-[134px] sm:w-[228px] sm:px-6"
+    <figure
+      className="flex h-[132px] w-[168px] shrink-0 flex-col items-center justify-center gap-2 bg-white px-4 min-[400px]:h-[152px] min-[400px]:w-[200px] sm:h-[170px] sm:w-[228px] sm:px-6"
       aria-hidden={duplicate || undefined}
     >
       <Image
@@ -38,7 +38,8 @@ function PartnerCard({
         height={90}
         className={`h-[64px] object-contain min-[400px]:h-[78px] sm:h-[90px] ${partner.width}`}
       />
-    </div>
+      <figcaption className="text-[12px] leading-none text-text-muted min-[400px]:text-[13px]">{partner.name}</figcaption>
+    </figure>
   );
 }
 

@@ -1,11 +1,58 @@
 import type { Translations } from "./types";
-import { tmkImages } from "../site";
+import { companyLinks, tmkImages } from "../site";
+
+const requisitesAddress = {
+  legal: "г. Алматы, Медеуский район, ул. Елебекова, 10",
+  office: "г. Алматы, ул. Елебекова, 10/1",
+};
 
 export const ru: Translations = {
   meta: {
-    title: "TMK Limited — создаём ценность в ключевых отраслях",
-    description:
-      "TMK Limited объединяет ключевые отрасли — от недвижимости до агротехнологий — создавая интегрированные бизнес-решения.",
+    home: {
+      title: "TMK Limited - холдинг из Алматы: недвижимость, IT, маркетинг",
+      description:
+        "Казахстанский холдинг TMK Limited: аренда офисов Workflow, хранение вещей Extra Space, IT-решения TMK TechnoHorizon и маркетинг Qaitadan.",
+    },
+    about: {
+      title: "О холдинге TMK Limited: направления, миссия, реквизиты",
+      description:
+        "TMK Limited LLP - казахстанский холдинг из Алматы: чем занимаемся, миссия и ценности, компании холдинга и реквизиты ТОО.",
+    },
+    projects: {
+      title: "Компании холдинга TMK Limited",
+      description:
+        "Workflow, Valar Group / Extra Space, TMK TechnoHorizon и Qaitadan Creative Partners: чем занимается каждая компания холдинга TMK Limited.",
+    },
+    workflow: {
+      title: "Аренда офисов в Алматы - Workflow от TMK Limited",
+      description:
+        "Офис, сервисный офис или офис под ключ в бизнес-центрах Time Square, Venus, Koktem Towers и Koktem Grand. Подбор офиса на tmk-workflow.kz.",
+    },
+    valar: {
+      title: "Хранение вещей в Алматы - Extra Space от Valar Group",
+      description:
+        "Extra Space - бренд Valar Group: личные боксы от 2 до 100 м², облачное хранение и камера хранения в Алматы. Доступ к боксам 24/7, бронь онлайн.",
+    },
+    technohorizon: {
+      title: "TMK TechnoHorizon - IT-решения для бизнеса",
+      description:
+        "Сайты, платформы, мобильные приложения, автоматизация и AI для бизнеса. Кейсы: Workflow, Extra Space, FIZTEX. Компания холдинга TMK Limited.",
+    },
+    qaitadan: {
+      title: "Qaitadan Creative Partners - креатив и продакшн",
+      description:
+        "Креативные концепции, стратегии, сценарии, продакшн, digital-коммуникации и маркетинг. Компания холдинга TMK Limited.",
+    },
+    contacts: {
+      title: "Контакты TMK Limited - Алматы, ул. Елебекова, 10/1",
+      description:
+        "Телефон, e-mail, адрес офиса и реквизиты TMK Limited в Алматы. Оставьте заявку, и мы свяжемся с вами в рабочее время.",
+    },
+    policy: {
+      title: "Политика конфиденциальности - TMK Limited",
+      description:
+        "Как TMK Limited собирает, использует и защищает персональные данные посетителей сайта: форма заявки, cookie и веб-аналитика.",
+    },
   },
   nav: {
     home: "Главная",
@@ -17,29 +64,29 @@ export const ru: Translations = {
     contactUs: "Связаться",
     menu: "Меню",
     close: "Закрыть",
+    policy: "Политика конфиденциальности",
   },
   hero: {
     title: "Создаём ценность в ключевых отраслях: от недвижимости до IT",
+    titleLines: ["Создаём ценность", "в ключевых отраслях:", "от недвижимости до IT"],
     subtitle:
-      "TMK Limited объединяет ключевые отрасли — от недвижимости до агротехнологий — создавая интегрированные бизнес-решения.",
+      "TMK Limited - казахстанский холдинг: коммерческая недвижимость, IT-решения и маркетинг. Работаем в Алматы и Астане.",
     cta: "Оставить заявку",
+    slideAlts: ["Офисные здания, вид снизу", "Съёмочная группа на площадке", "", "", ""],
   },
   about: {
     label: "Немного о нас",
-    heading: "TMK Limited — это диверсифицированный холдинг",
+    headingMuted: "TMK Limited — это",
+    headingRest: "диверсифицированный холдинг",
     description:
-      "Ведущий деятельность в различных отраслях экономики. Одним из ключевых направлений является коммерческая недвижимость, в рамках которого мы занимаемся арендой и управлением офисными и складскими площадями, обеспечивая клиентов высококачественными инфраструктурными решениями. Помимо недвижимости, TMK Limited активно развивает:",
+      "Ведущий деятельность в различных отраслях экономики. Одним из ключевых направлений является коммерческая недвижимость, в рамках которого мы занимаемся арендой и управлением офисными и складскими площадями, обеспечивая клиентов высококачественными инфраструктурными решениями. Работаем в Алматы и Астане.",
+    developLabel: "Помимо недвижимости, TMK Limited активно развивает:",
+    tags: ["IT-разработка", "Цифровой маркетинг и продакшн"],
     missionLabel: "Наша миссия",
     missionText:
       "Мы создаем интегрированные решения, направленные на экономический рост, технологическое развитие и внедрение инноваций, реализуя стратегические проекты в соответствии с международными бизнес-стандартами.",
-    missionTags: [
-      "Строительство",
-      "Инвестиционный фонд",
-      "Бурение",
-      "Цифровой маркетинг и продакшн",
-      "IT-разработка",
-    ],
     readMore: "Читать больше о компании",
+    imageAlt: "Офис TMK Limited",
   },
   directions: {
     label: "Наши услуги",
@@ -49,57 +96,48 @@ export const ru: Translations = {
         id: "real-estate",
         title: "Коммерческая недвижимость",
         bullets: [
-          "Аренда и управление современными офисными пространствами с полной инфраструктурой и сервисной поддержкой;",
-          "Разработка и оптимизация объектов недвижимости для повышения их эффективности и прибыльности;",
-          "Складские решения для логистики, e-commerce и промышленности.",
+          "Аренда офисов в бизнес-центрах Алматы и Астаны: офис, сервисный офис, офис под ключ - Workflow;",
+          "Хранение вещей в Алматы: личные боксы, облачное хранение, камера хранения - Extra Space, бренд Valar Group.",
         ],
         brands: [
-          { name: "Valar Group", projectId: "valar" },
-          { name: "Workflow", projectId: "workflow" },
+          {
+            name: "Workflow",
+            page: "workflow",
+            external: { label: companyLinks.workflow.siteLabel, href: companyLinks.workflow.site, company: "workflow" },
+          },
+          {
+            name: "Valar Group / Extra Space",
+            page: "valar",
+            external: { label: companyLinks.extraspace.siteLabel, href: companyLinks.extraspace.site, company: "extraspace" },
+          },
         ],
         image: tmkImages.directions.realEstate,
+        imageAlt: "Коммерческая недвижимость",
         panelSide: "left",
         panelVariant: "white",
-      },
-      {
-        id: "agriculture",
-        title: "Сельское хозяйство",
-        bullets: [
-          "Инвестирование в современные агротехнологии для повышения урожайности и устойчивого производства;",
-          "Развитие инновационных агробизнес-решений, способствующих продовольственной безопасности и экспорту.",
-        ],
-        brands: [{ name: "KazAgris Ventures", projectId: "kazagris" }],
-        image: tmkImages.directions.agriculture,
-        panelSide: "right",
-        panelVariant: "gold",
-      },
-      {
-        id: "construction",
-        title: "Строительство и бурение",
-        bullets: [
-          "Реализация высококачественных проектов с применением передовых инженерных решений;",
-          "Внедрение устойчивых и экономически эффективных стратегий развития.",
-        ],
-        brands: [
-          { name: "Kazakhstan Grand Constructions LLP" },
-          { name: "Kaz innotech" },
-          { name: "Tm-3Ki", projectId: "tm3ki" },
-        ],
-        image: tmkImages.directions.construction,
-        panelSide: "left",
-        panelVariant: "navy",
       },
       {
         id: "it",
         title: "IT",
         bullets: [
-          "Разработка IT-решений для складской, логистической, офисной инфраструктуры и HoReCa;",
-          "Интеграция умных технологий для повышения продуктивности и операционной эффективности.",
+          "Сайты, платформы, мобильные приложения, автоматизация и AI для бизнеса;",
+          "Платформа и приложение Workflow для арендаторов офисов.",
         ],
-        brands: [{ name: "TMK TechnoHorizon LLP", projectId: "technohorizon" }],
+        brands: [
+          {
+            name: "TMK TechnoHorizon",
+            page: "technohorizon",
+            external: {
+              label: companyLinks.technohorizon.siteLabel,
+              href: companyLinks.technohorizon.site,
+              company: "technohorizon",
+            },
+          },
+        ],
         image: tmkImages.directions.telecom,
+        imageAlt: "IT-решения",
         panelSide: "right",
-        panelVariant: "white",
+        panelVariant: "navy",
       },
       {
         id: "marketing",
@@ -109,115 +147,351 @@ export const ru: Translations = {
           "Ведение соцсетей, создание коммерческого контента и рекламных кампаний;",
           "Производство фильмов, рекламных роликов и корпоративного видео.",
         ],
-        brands: [{ name: "Qaitadan Creative Partners", projectId: "qaitadan" }],
+        brands: [
+          {
+            name: "Qaitadan Creative Partners",
+            page: "qaitadan",
+            external: { label: "Instagram", href: companyLinks.qaitadan.site, company: "qaitadan" },
+          },
+        ],
         image: tmkImages.directions.marketing,
+        imageAlt: "Цифровой маркетинг и продакшн",
         panelSide: "left",
         panelVariant: "gold",
-      },
-      {
-        id: "logistics",
-        title: "Логистика",
-        bullets: [
-          "Комплексные логистические решения;",
-          "Управление цепочками поставок и маршрутизация грузов;",
-          "Гарантия прозрачности и оптимизации на каждом этапе перевозки.",
-        ],
-        brands: [{ name: "Streamline Logistics", projectId: "streamline" }],
-        image: tmkImages.directions.logistics,
-        panelSide: "right",
-        panelVariant: "navy",
-      },
-      {
-        id: "horeca",
-        title: "HoReCa",
-        bullets: [
-          "Сеть кофеен в бизнес-центрах и профессиональный кейтеринг для деловых встреч, съёмок и частных событий;",
-          "Гастрономический проект, специализирующийся на корпоративном питании и обслуживании мероприятий;",
-          "Стабильное качество продукции, выверенная логистика и высокий уровень сервиса.",
-        ],
-        brands: [{ name: "Table 61", projectId: "horeca" }],
-        image: tmkImages.directions.horeca,
-        panelSide: "left",
-        panelVariant: "white",
       },
     ],
   },
   partners: {
     label: "Партнеры",
     heading: "Наши партнеры",
-    hint: "Листайте, чтобы увидеть больше",
   },
-  completedDirections: {
+  completed: {
     label: "Завершённые проекты",
     heading: "Завершённые проекты",
+    items: [
+      "Streamline Logistics - грузоперевозки и складская логистика",
+      "KazAgris Ventures - ферма мясного скота",
+      "TM-3KI Drilling - буровые работы на твёрдых полезных ископаемых",
+      "Qazconnect Telecom - интернет и цифровая связь",
+      "Table 61 - кофейни в бизнес-центрах и кейтеринг",
+      "Kazakhstan Grand Constructions - строительство",
+      "Kaz innotech",
+    ],
   },
-  completedProjects: {
+  projectsPage: {
     label: "Проекты",
     heading: "Проекты",
-    items: [
+    cards: [
       {
-        id: "technohorizon",
-        title: "TMK TechnoHorizon LLP",
-        excerpt:
-          "Компания-резидент Международного финансового центра «Астана» (МФЦА), специализирующаяся на разработке IT-решений для складской, логистической, офисной инфраструктуры и и HoreCa.",
-      },
-      {
-        id: "workflow",
+        page: "workflow",
         title: "Workflow",
-        excerpt:
-          "Компания, предоставляющая сервисные офисы нового поколения. Мы предлагаем полностью готовые к работе пространства: от индивидуальных кабинетов.",
+        text: "Аренда офисов в бизнес-центрах Алматы и Астаны: классический офис, сервисный офис и офис под ключ.",
+        image: "/images/tmk/projects/workflow.jpg",
+        imageAlt: "Офис Workflow",
       },
       {
-        id: "horeca",
-        title: "Table 61 Catering",
-        excerpt:
-          "Гастрономический проект, объединяющий сеть кофеен в бизнес-центрах и услуги кейтеринга для мероприятий.",
+        page: "valar",
+        title: "Valar Group / Extra Space",
+        text: "Extra Space - бренд Valar Group: личные боксы, облачное хранение и камера хранения вещей в Алматы.",
+        image: "/images/tmk/extraspace/02.jpg",
+        imageAlt: "Хранение вещей Extra Space",
       },
       {
-        id: "valar",
-        title: "Valar Group",
-        excerpt:
-          "Мы предоставляем в аренду классические сторедж-румы для физических и юридических лиц, а также облачное хранение с удалённым управлением и доставкой «по запросу».",
+        page: "technohorizon",
+        title: "TMK TechnoHorizon",
+        text: "Сайты, платформы, мобильные приложения, автоматизация и AI для бизнеса. Резидент МФЦА.",
+        image: "/images/tmk/directions/telecom.jpg",
+        imageAlt: "IT-решения TMK TechnoHorizon",
       },
       {
-        id: "qazconnect",
-        title: "Qazconnect Telecom",
-        excerpt:
-          "Это телекоммуникационная компания, предоставляющая современные решения в сфере интернета и цифровой связи для частных и корпоративных клиентов.",
-      },
-      {
-        id: "tm3ki",
-        title: "TM-3KI Drilling LLP",
-        excerpt:
-          "Казахстанская компания, специализирующаяся на буровых работах на твердых полезных ископаемых.",
-      },
-      {
-        id: "qaitadan",
+        page: "qaitadan",
         title: "Qaitadan Creative Partners",
-        excerpt:
-          "Полный цикл креативных решений: от разработки идеи и визуальной концепции до продакшна, digital-коммуникаций и маркетинга.",
-      },
-      {
-        id: "kazagris",
-        title: "KazAgris Ventures",
-        excerpt:
-          "Это современная ферма, специализирующаяся на разведении крупного рогатого скота мясных пород и производстве премиального мяса.",
-      },
-      {
-        id: "streamline",
-        title: "Streamline Logistics",
-        excerpt:
-          "Это логистическая компания, специализирующаяся на грузоперевозках, складской логистике и управлении цепочками поставок.",
+        text: "Полный цикл креативных решений: от разработки идеи и визуальной концепции до продакшна, digital-коммуникаций и маркетинга.",
+        image: "/images/tmk/directions/marketing.jpg",
+        imageAlt: "Продакшн Qaitadan Creative Partners",
       },
     ],
   },
+  aboutPage: {
+    titleLines: ["О компании", "TMK Limited LLP"],
+    mission: "Строим будущее, инвестируя в идеи, людей и компании, растущие вместе с нами",
+    whatWeDo: {
+      label: "Направления",
+      heading: "Чем занимается холдинг",
+      items: [
+        [
+          "Коммерческая недвижимость - аренда офисов ",
+          { text: "Workflow", page: "workflow" },
+          " и хранение вещей ",
+          { text: "Extra Space (Valar Group)", page: "valar" },
+          ".",
+        ],
+        ["IT - сайты, платформы, приложения и автоматизация ", { text: "TMK TechnoHorizon", page: "technohorizon" }, "."],
+        [
+          "Маркетинг и продакшн - креативное агентство ",
+          { text: "Qaitadan Creative Partners", page: "qaitadan" },
+          ".",
+        ],
+        ["Работаем в Алматы и Астане."],
+      ],
+    },
+    numbers: {
+      label: "Цифры",
+      heading: "В цифрах",
+      items: [
+        { value: "350 000+ м²", label: "под управлением" },
+        { value: "100+", label: "клиентов и арендаторов" },
+        { value: "100+", label: "проектов" },
+        { value: "6 стран", label: "Казахстан, Узбекистан, Литва, Германия, Польша, ОАЭ" },
+      ],
+    },
+    values: {
+      label: "Ценности",
+      heading: "Ценности нашей компании",
+      valueWord: "Ценность",
+      items: [
+        { title: "Эффективность", text: "Упрощаем процессы, повышаем результат." },
+        { title: "Инновации", text: "Внедряем технологии в каждый проект." },
+        { title: "Клиенто-ориентированность", text: "Создаём комфорт и надёжность для партнёров." },
+        { title: "Ответственность", text: "Действуем прозрачно и устойчиво." },
+        { title: "Гибкость", text: "Быстро адаптируемся под задачи и рынок." },
+        { title: "Команда", text: "Объединяем опыт и амбиции для общего роста." },
+      ],
+    },
+    philosophy: {
+      label: "Наша философия",
+      headingBefore: "Мы строим партнёрство, основанное на ",
+      headingGold: "доверии, честности",
+      headingAfter: " и стремлении к общему росту.",
+      text: "Каждый проект для нас — это не просто задача, а возможность совместно создать ценность, которая выдержит испытание временем. Мы глубоко погружаемся в цели клиента, становясь не подрядчиком, а союзником. Открытость, стратегическое мышление и ориентация на результат — вот как мы строим путь вперёд.",
+    },
+    billboardAlt: "Билборд с логотипом TMK Limited LLP",
+  },
+  requisites: {
+    label: "Реквизиты",
+    heading: "Реквизиты",
+    legalName: "ТОО «TMK LIMITED LLP»",
+    binLabel: "БИН",
+    legalAddressLabel: "Юридический адрес",
+    legalAddress: requisitesAddress.legal,
+    officeLabel: "Офис",
+    office: requisitesAddress.office,
+  },
+  contactsPage: {
+    addressLine: "ул. Елебекова, 10/1, 050051",
+    workflowLabel: "Workflow",
+    workflowHeading: "Аренда офисов Workflow",
+    instagramLabel: "Instagram",
+  },
+  company: {
+    aboutLabel: "Немного о нас",
+    aboutHeading: "О компании",
+  },
+  companies: {
+    workflow: {
+      name: "Workflow",
+      intro: "Аренда офисов в бизнес-центрах Алматы и Астаны: классический офис, сервисный офис и офис под ключ.",
+      heroImage: "/images/tmk/projects/workflow.jpg",
+      aboutImage: "/images/tmk/projects/workflow-body.jpg",
+      aboutAlt: "Офис Workflow",
+      cta: { label: "Подобрать офис", href: companyLinks.workflow.site, company: "workflow" },
+      aboutParagraphs: [
+        "Workflow — компания, предоставляющая сервисные офисы нового поколения.",
+        "В стоимость аренды включены все основные услуги: круглосуточная охрана, профессиональная уборка, техническое обслуживание (сантехника и электрика), а также доступ к полностью оборудованной кухне с кофе и чаем.",
+        "Workflow — это про комфорт, гибкость и эффективную рабочую среду без лишних затрат.",
+      ],
+      blocks: [
+        {
+          label: "Наши услуги",
+          heading: "Наши услуги",
+          items: [
+            {
+              title: "Smart Office в аренду",
+              text: "Арендуйте полностью готовое рабочее пространство с возможностью заезда в тот же день.",
+            },
+            {
+              title: "Технологичное оснащение",
+              text: "Смарт-замки с удалённым доступом, регулируемое освещение, современная мебель и комфортный микроклимат.",
+            },
+          ],
+        },
+        {
+          label: "Форматы",
+          heading: "Форматы офисов",
+          items: [
+            { title: "Офис", text: "Классический офис в бизнес-центре: площадь и этаж под структуру команды." },
+            {
+              title: "Сервисный офис",
+              text: "Готовое пространство с мебелью, инфраструктурой и обслуживанием - можно заехать быстрее.",
+            },
+            { title: "Офис под ключ", text: "Подбор, планировка и подготовка пространства к заезду под задачи бизнеса." },
+          ],
+        },
+      ],
+      form: true,
+    },
+    valar: {
+      name: "Valar Group / Extra Space",
+      intro: "Extra Space - бренд Valar Group: сервис индивидуального и облачного хранения вещей в Алматы.",
+      heroImage: "/images/tmk/projects/valar-hero.jpg",
+      aboutImage: "/images/tmk/projects/valar-body.jpg",
+      aboutAlt: "Хранение вещей Extra Space",
+      cta: { label: "Перейти на extraspace.kz", href: companyLinks.extraspace.site, company: "extraspace" },
+      aboutParagraphs: [
+        "Мы предоставляем в аренду классические сторедж-румы для физических и юридических лиц, а также облачное хранение с удалённым управлением и доставкой «по запросу».",
+      ],
+      blocks: [
+        {
+          label: "Наши услуги",
+          heading: "Форматы хранения",
+          items: [
+            { title: "Индивидуальное хранение", text: "Личный бокс с самостоятельным доступом 24/7." },
+            { title: "Облачное хранение", text: "Хранение без аренды отдельного бокса: вещи выдаются по запросу." },
+            { title: "Камера хранения", text: "Чемоданы, сумки и небольшие вещи на срок от 1 дня до 2 недель." },
+          ],
+          note: "Боксы от 2 до 100 м², контроль температуры и влажности, видеонаблюдение, бронирование онлайн.",
+        },
+      ],
+      form: false,
+    },
+    technohorizon: {
+      name: "TMK TechnoHorizon",
+      intro:
+        "Сайты, платформы, мобильные приложения, автоматизация и AI под задачи бизнеса. Резидент Международного финансового центра «Астана» (МФЦА).",
+      heroImage: "/images/tmk/projects/technohorizon-hero.jpg",
+      aboutImage: "/images/tmk/projects/technohorizon-body.jpg",
+      aboutAlt: "Команда TMK TechnoHorizon",
+      cta: { label: "Сайт TMK TechnoHorizon", href: companyLinks.technohorizon.site, company: "technohorizon" },
+      aboutParagraphs: [
+        "Мы создаём технологичные продукты, направленные на автоматизацию процессов, повышение операционной эффективности и прозрачность управления. Наши решения адаптированы под потребности современного бизнеса и интегрируются в существующие экосистемы предприятий.",
+        "Фокус TMK TechnoHorizon — на практичных, масштабируемых и гибких IT-проектах, которые упрощают управление пространством, ресурсами и логистическими потоками.",
+      ],
+      blocks: [
+        {
+          label: "Наши преимущества",
+          heading: "Наши преимущества",
+          items: [
+            { title: "Инновации", text: "Умные IT решения для вашего офиса и склада." },
+            { title: "Уникальность", text: "Программное обеспечение для управления вашим офисом и складом." },
+            { title: "Участники МФЦА", text: "Компания является участником Международного финансового центра Астана." },
+          ],
+        },
+        {
+          label: "Услуги",
+          heading: "Услуги",
+          items: [
+            {
+              title: "Digital-аудит",
+              text: "Находим, где digital теряет клиентов и эффективность, и что менять в первую очередь.",
+            },
+            {
+              title: "Разработка digital-продуктов",
+              text: "Сайты, платформы и приложения для привлечения и обслуживания клиентов.",
+            },
+            {
+              title: "Интеграции и автоматизация",
+              text: "Связываем сервисы, данные и процессы в одну систему, чтобы убрать ручную работу.",
+            },
+            { title: "AI-решения", text: "Встраиваем AI в процессы, где он снимает рутину и ускоряет работу команды." },
+          ],
+        },
+        {
+          label: "Кейсы",
+          heading: "Кейсы",
+          items: [
+            {
+              title: "Workflow",
+              text: "Платформа и приложение для сервисных заявок: обработка одной заявки сократилась с 30 до 5 минут.",
+            },
+            {
+              title: "Extra Space",
+              text: "Сайт и карта складов связаны с CRM, оплатой и электронным документооборотом: 5-6 онлайн-заявок в день вместо 2-3, доля необработанных заявок снизилась с 5% до 1%.",
+            },
+            { title: "FIZTEX", text: "Платформа для школы: до 50% меньше рутины у преподавателей." },
+          ],
+          note: "Также среди проектов: Narxoz Business School, Oi-Qaragai.",
+        },
+      ],
+      form: true,
+    },
+    qaitadan: {
+      name: "Qaitadan Creative Partners",
+      intro:
+        "Полный цикл креативных решений: от разработки идеи и визуальной концепции до продакшна, digital-коммуникаций и маркетинга.",
+      heroImage: "/images/tmk/projects/qaitadan-hero.png",
+      aboutImage: "/images/tmk/projects/qaitadan-body.jpg",
+      aboutAlt: "Съёмка Qaitadan Creative Partners",
+      cta: { label: "Instagram Qaitadan", href: companyLinks.qaitadan.site, company: "qaitadan" },
+      aboutParagraphs: [
+        "Команда стратегов, креаторов и цифровых специалистов, создающая сильные коммуникации и яркие визуальные решения.",
+        "Мы разрабатываем креативные концепции, продумываем стратегии, пишем сценарии, создаём визуальные и цифровые продукты, которые работают на бизнес и влюбляют в бренд.",
+      ],
+      stats: [
+        { value: "более 100", label: "Клиентов" },
+        { value: "5 филиалов", label: "Астана, Алматы, Ташкент, Душанбе, Стамбул" },
+        { value: "около 100", label: "Специалисты с опытом более 5 лет" },
+      ],
+      blocks: [
+        {
+          label: "Наши услуги",
+          heading: "Наши услуги",
+          items: [
+            {
+              title: "Полный цикл",
+              text: "От разработки идеи и визуальной концепции до продакшна, digital-коммуникаций и маркетинга.",
+            },
+            {
+              title: "Разработка",
+              text: "Создаём креативные концепции, стратегические коммуникации, сценарии, визуальные и цифровые продукты.",
+            },
+            {
+              title: "Поддержка",
+              text: "После завершения проекта оперативно реагируем на новые задачи клиента и готовы масштабировать проект.",
+            },
+          ],
+        },
+      ],
+      form: true,
+    },
+  },
+  workflow: {
+    offices: {
+      label: "Адреса",
+      heading: "Адреса",
+      classLabel: "Класс",
+      visualization: "визуализация",
+      siteLink: "Подробнее на tmk-workflow.kz",
+      callLink: "Позвонить в Workflow",
+      openGallery: "Смотреть фото",
+      photoBy: "Фото",
+      photos: "фото",
+      prev: "Предыдущее фото",
+      next: "Следующее фото",
+    },
+    app: {
+      label: "Приложение",
+      heading: "Приложение для арендаторов",
+      text: "В приложении Workflow сотрудники компаний-арендаторов бронируют переговорные, оставляют заявки на клининг и обслуживание, управляют светом и другими устройствами в офисе (где это подключено) и задают вопросы ИИ-чату. Доступ выдаёт администратор компании.",
+      appStore: "App Store",
+      developedBy: ["Приложение разработала ", { text: "TMK TechnoHorizon", page: "technohorizon" }],
+    },
+    contact: {
+      label: "Контакты",
+      heading: "Связаться с Workflow",
+      phoneLabel: "Телефон",
+      instagramLabel: "Instagram",
+    },
+  },
+  extraspacePhotos: {
+    label: "Фото",
+    heading: "Фото склада Extra Space",
+  },
   contact: {
     title: "Оставьте заявку",
-    description:
-      "Заполните свои данные и мы свяжемся с Вами для уточнения всех деталей.",
+    description: "Заполните свои данные и мы свяжемся с Вами для уточнения всех деталей.",
     addressLabel: "Адрес",
     addressLine1: "Казахстан, г. Алматы,",
-    addressLine2: "ул. Елебекова 10/1",
+    addressLine2: "ул. Елебекова, 10/1",
     hoursLabel: "График работы",
     hoursTime: "9:00 - 18:00",
     hoursDays: "Будние (Пн-Пт)",
@@ -226,6 +500,7 @@ export const ru: Translations = {
     footerContact: "Свяжитесь с нами",
     form: {
       name: "Ваше имя",
+      company: "Название компании",
       email: "Введите E-mail",
       message: "Опишите свой запрос",
       submit: "Отправить заявку",
@@ -238,61 +513,23 @@ export const ru: Translations = {
     },
   },
   footer: {
-    copyright: "Copyright © 2024",
     privacy: "Политика конфиденциальности",
     backHome: "На главную",
     hoursLabel: "Рабочие часы",
+    cookieSettings: "Настройки cookie",
   },
-  projectPages: {
-    kazagris: {
-      heroTitle: "KazAgris Ventures",
-      label: "Немного о нас",
-      heading: "KazAgris Ventures",
-      description: [
-        "Это современная ферма, специализирующаяся на разведении крупного рогатого скота мясных пород и производстве премиального мяса.",
-        "Мы создаём замкнутый цикл: от экологически чистых пастбищ до готовых dry-aged стейков ресторанного уровня.",
-      ],
-      missionLabel: "Наша миссия",
-      mission:
-        "Вернуть вкус настоящего мяса на казахстанский рынок и показать, что локальный продукт может соответствовать мировым стандартам.",
-      stats: [
-        { value: "> 3000", label: "Общее поголовье скота" },
-        { value: "20 000", label: "Гектаров пастбищных угодий" },
-        { value: "150 000", label: "Килограммов Black Angus ежегодно" },
-      ],
-      servicesLabel: "Наши услуги",
-      servicesHeading: "Что мы предлагаем:",
-      services: [
-        "Натуральное мясо без гормонов и антибиотиков",
-        "Стейки выдержки dry-aged 21–45 дней",
-        "Контроль качества на каждом этапе — от поля до упаковки",
-        "Продукция для HoReCa и гурманов",
-      ],
-    },
-    horeca: {
-      heroTitle: "Table 61 Catering",
-      label: "Немного о нас",
-      heading: "Table 61 Catering",
-      description: [
-        "Гастрономический проект, объединяющий сеть кофеен в бизнес-центрах и услуги кейтеринга для мероприятий.",
-        "Первая точка была открыта в офисе компании Яндекс. Table 61 — это про продуманный подход, внимание к деталям и профессионализм в сфере гастрономии.",
-      ],
-      missionLabel: "Наша миссия",
-      mission:
-        "Кофейни + кейтеринг для офисов, мероприятий и бизнесов с гибкими решениями и премиальным качеством.",
-      stats: [
-        { value: "10+", label: "Планируемых объектов к 2025" },
-        { value: "1", label: "Кофейня в офисе Яндекс" },
-        { value: "24/7", label: "Гибкий кейтеринг для событий" },
-      ],
-      servicesLabel: "Наши услуги",
-      servicesHeading: "Наши услуги",
-      services: [
-        "Кофе, свежая выпечка, лёгкие завтраки и обеды в бизнес-центрах",
-        "Кейтеринг для корпоративных мероприятий и съёмочных площадок",
-        "Индивидуальные заказы и брендинг упаковки под мероприятие",
-        "Доставка по городу по предварительной договорённости",
-      ],
-    },
+  cookie: {
+    label: "Согласие на cookie",
+    textBefore:
+      "Мы используем cookie и сервисы аналитики (Яндекс Метрика и Google Analytics), чтобы понимать, как посетители пользуются сайтом. Подробнее - в ",
+    linkText: "Политике конфиденциальности",
+    textAfter: ".",
+    accept: "Принять",
+    decline: "Отклонить",
+  },
+  notFound: {
+    title: "Страница не найдена",
+    text: "Запрашиваемая страница не существует или была перемещена.",
+    back: "На главную",
   },
 };

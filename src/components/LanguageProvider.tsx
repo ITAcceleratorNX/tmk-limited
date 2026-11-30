@@ -1,46 +1,29 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-} from "react";
-import { usePathname } from "next/navigation";
-import {
-  getTranslations,
-  localeFromPathname,
-  type Locale,
-  type Translations,
-} from "@/lib/i18n";
+import { createContext, useContext, useMemo } from "react";
+import { getTranslations, type Locale, type PageKey, type Translations } from "@/lib/i18n";
 
 interface LanguageContextValue {
   locale: Locale;
+  /** Current page — used by the language switcher and analytics. */
+  page: PageKey;
   t: Translations;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  const locale = localeFromPathname(pathname);
-
-  useEffect(() => {
-    document.documentElement.lang = locale;
-    document.documentElement.classList.toggle("locale-kz", locale === "kz");
-  }, [locale]);
-
-  const value = useMemo(
-    () => ({
-      locale,
-      t: getTranslations(locale),
-    }),
-    [locale],
-  );
-
-  return (
-    <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
-  );
+/** Locale comes from the URL segment on the server, never from cookies or the browser. */
+export function LanguageProvider({
+  locale,
+  page,
+  children,
+}: {
+  locale: Locale;
+  page: PageKey;
+  children: React.ReactNode;
+}) {
+  const value = useMemo(() => ({ locale, page, t: getTranslations(locale) }), [locale, page]);
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {

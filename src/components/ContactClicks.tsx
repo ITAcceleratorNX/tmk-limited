@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { track } from "@/lib/analytics";
 
+/** Delegated click tracking: phone, WhatsApp, e-mail and links to holding companies' sites. */
 export function ContactClicks() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -14,11 +15,12 @@ export function ContactClicks() {
 
       const href = a.getAttribute("href") || "";
       const page = window.location.pathname;
+      const company = a.getAttribute("data-company");
 
-      if (href.startsWith("tel:")) track("click_phone", { page });
+      if (company) track("click_company_site", { company, link_url: href, page });
+      else if (href.startsWith("tel:")) track("click_phone", { page });
       else if (/wa\.me|whatsapp\.com|^whatsapp:/i.test(href)) track("click_whatsapp", { page });
       else if (href.startsWith("mailto:")) track("click_email", { page });
-      else if (/(^|\/\/)t\.me\//i.test(href)) track("click_telegram", { page });
     };
 
     document.addEventListener("click", onClick, true);

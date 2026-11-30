@@ -13,7 +13,7 @@ export interface PrivacyContent {
 
 export const privacyRu: PrivacyContent = {
   title: "Политика конфиденциальности",
-  updated: "Последнее обновление: 30 октября 2026 г.",
+  updated: "Последнее обновление: 27 ноября 2026 г.",
   sections: [
     {
       title: "1. Общие положения",
@@ -40,6 +40,7 @@ export const privacyRu: PrivacyContent = {
       title: "4. Веб-аналитика",
       paragraphs: [
         "Сайт использует сервисы веб-аналитики Google Analytics и Яндекс Метрика. С помощью файлов cookie они собирают обезличенные данные о посещениях: какие страницы просмотрены, с какого устройства и откуда пришёл посетитель. Эти данные нужны только для анализа и улучшения работы сайта и не используются, чтобы установить личность посетителя. Отключить cookie можно в настройках браузера.",
+        "Счётчики Яндекс Метрики и Google Analytics запускаются только после того, как посетитель нажмёт «Принять» в баннере о cookie. Если нажать «Отклонить», счётчики не загружаются. Изменить выбор можно в любой момент по ссылке «Настройки cookie» в подвале сайта.",
         "Яндекс Метрика также использует технологию Вебвизор: она в обезличенном виде записывает действия посетителей на сайте (переходы, клики, прокрутку, движения мыши). Содержимое полей ввода не записывается.",
       ],
     },
@@ -66,8 +67,9 @@ export const privacyRu: PrivacyContent = {
     {
       title: "8. Контакты",
       paragraphs: [
-        "TMK Limited",
-        "Адрес: Казахстан, г. Алматы, ул. Елебекова 10/1",
+        "ТОО «TMK LIMITED LLP», БИН 210840005072",
+        "Юридический адрес: г. Алматы, Медеуский район, ул. Елебекова, 10",
+        "Адрес офиса: Казахстан, г. Алматы, ул. Елебекова, 10/1",
         "Email: tokpanov.k@tmk-limited.com",
         "Телефон: +7 (701) 777-18-81",
       ],
@@ -77,7 +79,7 @@ export const privacyRu: PrivacyContent = {
 
 export const privacyEn: PrivacyContent = {
   title: "Privacy Policy",
-  updated: "Last updated: October 30, 2026",
+  updated: "Last updated: November 27, 2026",
   sections: [
     {
       title: "1. General",
@@ -104,6 +106,7 @@ export const privacyEn: PrivacyContent = {
       title: "4. Web analytics",
       paragraphs: [
         "The Site uses Google Analytics and Yandex Metrica web analytics services. Through cookies, they collect anonymized visit data: which pages were viewed, device type, and referral source. This data is used only to analyze and improve the Site and is not used to identify visitors. You can disable cookies in your browser settings.",
+        "Yandex Metrica and Google Analytics counters start only after the visitor clicks “Accept” in the cookie banner. If you click “Decline”, the counters are not loaded. You can change your choice at any time via the “Cookie settings” link in the site footer.",
         "Yandex Metrica also uses Session Replay (Webvisor): it anonymously records visitor actions on the Site (page views, clicks, scrolling, mouse movements). Input field contents are not recorded.",
       ],
     },
@@ -130,8 +133,9 @@ export const privacyEn: PrivacyContent = {
     {
       title: "8. Contact",
       paragraphs: [
-        "TMK Limited",
-        "Address: 10/1 Elebekov St., Almaty, Kazakhstan",
+        "TMK LIMITED LLP, BIN 210840005072",
+        "Legal address: 10 Elebekov St., Medeu district, Almaty",
+        "Office address: 10/1 Elebekov St., Almaty, Kazakhstan",
         "Email: tokpanov.k@tmk-limited.com",
         "Phone: +7 (701) 777-18-81",
       ],
@@ -141,7 +145,7 @@ export const privacyEn: PrivacyContent = {
 
 export const privacyKz: PrivacyContent = {
   title: "Құпиялылық саясаты",
-  updated: "Соңғы жаңарту: 2026 жылғы 30 қазан",
+  updated: "Соңғы жаңарту: 2026 жылғы 27 қараша",
   sections: [
     {
       title: "1. Жалпы ережелер",
@@ -168,6 +172,7 @@ export const privacyKz: PrivacyContent = {
       title: "4. Веб-аналитика",
       paragraphs: [
         "Сайт Google Analytics және Яндекс Метрика веб-аналитика сервистерін пайдаланады. Cookie файлдары арқылы олар келулер туралы деректерді жинайды: қай беттер қаралды, қандай құрылғыдан және қайдан келді. Бұл деректер тек Сайтты талдау және жақсарту үшін керек және келушінің жеке басын анықтау үшін қолданылмайды. Cookie-ді браузер параметрлерінен өшіруге болады.",
+        "Яндекс Метрика мен Google Analytics есептегіштері келуші cookie баннерінде «Қабылдау» батырмасын басқаннан кейін ғана іске қосылады. «Бас тарту» басылса, есептегіштер жүктелмейді. Таңдауды кез келген уақытта сайттың төменгі бөлігіндегі «Cookie баптаулары» сілтемесі арқылы өзгертуге болады.",
         "Яндекс Метрика сонымен қатар Вебвизор технологиясын пайдаланады: ол сайттағы келушілердің әрекеттерін иесіздендірілген түрде жазады (өтулер, басулар, айналдыру, тінтуір қозғалысы). Енгізу өрістерінің мазмұны жазылмайды.",
       ],
     },
@@ -194,8 +199,9 @@ export const privacyKz: PrivacyContent = {
     {
       title: "8. Байланыс",
       paragraphs: [
-        "TMK Limited",
-        "Мекенжай: Қазақстан, Алматы қ., Елебеков көш. 10/1",
+        "«TMK LIMITED LLP» ЖШС, БСН 210840005072",
+        "Заңды мекенжайы: Алматы қ., Медеу ауданы, Елебеков к-сі, 10",
+        "Кеңсе мекенжайы: Қазақстан, Алматы қ., Елебеков к-сі, 10/1",
         "Email: tokpanov.k@tmk-limited.com",
         "Телефон: +7 (701) 777-18-81",
       ],

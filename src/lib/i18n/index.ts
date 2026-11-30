@@ -11,8 +11,14 @@ export function getTranslations(locale: Locale): Translations {
 
 export {
   locales,
-  localeFromPathname,
-  localizedHref,
-  localeSwitchHref,
+  defaultLocale,
+  isLocale,
+  htmlLang,
+  ogLocale,
+  pagePaths,
+  pageKeys,
+  pagePath,
+  homeAnchor,
 } from "./locale";
+export type { PageKey } from "./locale";
 export type { Locale, Translations } from "./types";

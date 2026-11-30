@@ -39,7 +39,7 @@ export default function OgImage() {
           TMK Limited
         </div>
         <div style={{ fontSize: 32, color: "#bda57e", marginBottom: 16 }}>
-          Real Estate · Agriculture · HoReCa · IT
+          Real Estate · IT · Marketing
         </div>
         <div style={{ fontSize: 24, color: "rgba(255,255,255,0.6)" }}>
           Creating value across key industries

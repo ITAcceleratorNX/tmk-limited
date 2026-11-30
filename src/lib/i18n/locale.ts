@@ -1,100 +1,43 @@
 import type { Locale } from "./types";
-import { projectHref, projectPaths } from "@/lib/project-paths";
 
-export const locales: Locale[] = ["en", "ru", "kz"];
+/** URL locale codes. RU has no prefix; KZ and EN live under /kz and /en. */
+export const locales: Locale[] = ["ru", "kz", "en"];
+export const defaultLocale: Locale = "ru";
 
-export function localeFromPathname(pathname: string): Locale {
-  if (
-    pathname === "/kz" ||
-    pathname.endsWith("/kz") ||
-    pathname.includes("/kz/")
-  ) {
-    return "kz";
-  }
-
-  if (
-    pathname === "/en" ||
-    pathname.endsWith("/en") ||
-    pathname.includes("/en/")
-  ) {
-    return "en";
-  }
-
-  if (
-    pathname === "/ru" ||
-    pathname.endsWith("/ru") ||
-    pathname.includes("/ru/") ||
-    pathname === "/"
-  ) {
-    return "ru";
-  }
-
-  // Existing EN pages often omit the locale suffix: /about, /projects, /contacts
-  return "en";
+export function isLocale(value: string): value is Locale {
+  return (locales as string[]).includes(value);
 }
 
-/** Convert a canonical RU-style href into the active locale. */
-export function localizedHref(href: string, locale: Locale): string {
-  if (href.startsWith("/#")) {
-    return `/${locale}${href.slice(1)}`;
-  }
+/** Value for <html lang> and hreflang: Kazakh is "kk" (ISO 639-1), not "kz". */
+export const htmlLang: Record<Locale, string> = { ru: "ru", kz: "kk", en: "en" };
 
-  // Project public paths always keep an explicit locale segment (/workflow/en, not /workflow)
-  const projectId = Object.entries(projectPaths).find(([, path]) => {
-    const base = path.replace(/\/ru$/, "");
-    return href === path || href === `${base}/kz` || href === `${base}/en` || href === base;
-  })?.[0];
-  if (projectId) {
-    return projectHref(projectId, locale);
-  }
+export const ogLocale: Record<Locale, string> = { ru: "ru_KZ", kz: "kk_KZ", en: "en_US" };
 
-  if (locale === "en") {
-    return href.replace(/\/(ru|kz)$/, "");
-  }
+/** Every public page of the site (9 pages × 3 languages = 27 URLs). */
+export const pagePaths = {
+  home: "",
+  about: "/about",
+  projects: "/projects",
+  workflow: "/workflow",
+  valar: "/valar-group",
+  technohorizon: "/tmk-technohorizon-llp",
+  qaitadan: "/qaitadan-creative-partners",
+  contacts: "/contacts",
+  policy: "/policy",
+} as const;
 
-  if (locale === "kz") {
-    return href.replace(/\/ru$/, "/kz").replace(/\/en$/, "/kz");
-  }
+export type PageKey = keyof typeof pagePaths;
 
-  return href.replace(/\/kz$/, "/ru").replace(/\/en$/, "/ru");
+export const pageKeys = Object.keys(pagePaths) as PageKey[];
+
+/** Public URL path of a page in a language: /about, /kz/about, /en/about. */
+export function pagePath(page: PageKey, locale: Locale): string {
+  const path = pagePaths[page];
+  if (locale === defaultLocale) return path || "/";
+  return `/${locale}${path}`;
 }
 
-/** Switch locale while staying on the same page. */
-export function localeSwitchHref(pathname: string, target: Locale): string {
-  if (
-    pathname === "/" ||
-    pathname === "/ru" ||
-    pathname === "/en" ||
-    pathname === "/kz"
-  ) {
-    return `/${target}`;
-  }
-
-  // Internal App Router paths: /projects/workflow → public /workflow/{locale}
-  const internalProject = pathname.match(/^\/projects\/([^/]+)(?:\/(ru|en|kz))?$/);
-  if (internalProject && projectPaths[internalProject[1]]) {
-    return projectHref(internalProject[1], target);
-  }
-
-  // Public project paths: /workflow/ru, /valar-group, …
-  const publicProject = Object.entries(projectPaths).find(([, path]) => {
-    const base = path.replace(/\/ru$/, "");
-    return (
-      pathname === path ||
-      pathname === `${base}/kz` ||
-      pathname === `${base}/en` ||
-      pathname === base
-    );
-  });
-  if (publicProject) {
-    return projectHref(publicProject[0], target);
-  }
-
-  // Paths with an explicit locale suffix: /about/ru, …
-  if (/\/(ru|en|kz)$/.test(pathname)) {
-    return pathname.replace(/\/(ru|en|kz)$/, `/${target}`);
-  }
-
-  // EN pages often omit the suffix: /about, /projects, /contacts, /policy
-  return localizedHref(`${pathname}/ru`, target);
+/** Link to an anchor on the home page: /#uslugi, /kz#uslugi. */
+export function homeAnchor(anchor: string, locale: Locale): string {
+  return `${pagePath("home", locale)}#${anchor}`;
 }

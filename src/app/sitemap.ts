@@ -1,57 +1,16 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/site";
-import { projectPaths } from "@/lib/project-paths";
+import { locales, pageKeys, pagePath } from "@/lib/i18n";
+import { absoluteUrl, languageAlternates, pageUpdatedAt } from "@/lib/seo";
 
+/** 9 pages × 3 languages = 27 URLs, each with hreflang alternates. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pagePaths = ["/about/ru", "/contacts/ru", "/projects/ru"] as const;
-  const withKz = (path: string) => path.replace(/\/ru$/, "/kz");
-
-  return [
-    {
-      url: siteConfig.url,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${siteConfig.url}/kz`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    ...pagePaths.flatMap((path) => [
-      {
-        url: `${siteConfig.url}${path}`,
-        lastModified: new Date(),
-        changeFrequency: "monthly" as const,
-        priority: 0.8,
-      },
-      {
-        url: `${siteConfig.url}${withKz(path)}`,
-        lastModified: new Date(),
-        changeFrequency: "monthly" as const,
-        priority: 0.8,
-      },
-    ]),
-    ...Object.values(projectPaths).flatMap((path) => [
-      {
-        url: `${siteConfig.url}${path}`,
-        lastModified: new Date(),
-        changeFrequency: "monthly" as const,
-        priority: 0.7,
-      },
-      {
-        url: `${siteConfig.url}${withKz(path)}`,
-        lastModified: new Date(),
-        changeFrequency: "monthly" as const,
-        priority: 0.7,
-      },
-    ]),
-    ...(["/policy/ru", "/policy/en", "/policy/kz"] as const).map((path) => ({
-      url: `${siteConfig.url}${path}`,
-      lastModified: new Date(),
-      changeFrequency: "yearly" as const,
-      priority: 0.3,
+  return pageKeys.flatMap((page) =>
+    locales.map((locale) => ({
+      url: absoluteUrl(pagePath(page, locale)),
+      lastModified: pageUpdatedAt[page],
+      changeFrequency: page === "policy" ? ("yearly" as const) : ("monthly" as const),
+      priority: page === "home" ? 1 : page === "policy" ? 0.3 : 0.8,
+      alternates: { languages: languageAlternates(page) },
     })),
-  ];
+  );
 }

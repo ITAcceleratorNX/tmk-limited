@@ -3,11 +3,10 @@
 import { DirectionCard } from "@/components/DirectionCard";
 import { TildaItem, TildaStagger } from "@/components/motion/TildaIn";
 import { useLanguage } from "@/components/LanguageProvider";
-import { isCompletedDirection } from "@/lib/completed-directions";
 
 export function DirectionsSection() {
   const { t } = useLanguage();
-  const items = t.directions.items.filter((item) => !isCompletedDirection(item.id));
+  const items = t.directions.items;
 
   return (
     <section id="uslugi" className="scroll-mt-[84px] bg-bg">
@@ -24,12 +23,7 @@ export function DirectionsSection() {
 
       <div className="relative">
         {items.map((item, index) => (
-          <DirectionCard
-            key={item.id}
-            item={item}
-            index={index}
-            isLast={index === items.length - 1}
-          />
+          <DirectionCard key={item.id} item={item} index={index} isLast={index === items.length - 1} />
         ))}
       </div>
     </section>

@@ -2,28 +2,31 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/Button";
 import { useContactPopup } from "@/components/ContactPopupProvider";
 import { useLanguage } from "@/components/LanguageProvider";
 import { siteConfig, tmkImages } from "@/lib/site";
-import { projectPaths } from "@/lib/project-paths";
-import { locales, localizedHref, localeSwitchHref } from "@/lib/i18n";
+import { homeAnchor, locales, pagePath, type Locale, type PageKey } from "@/lib/i18n";
 
-const navItems = [
-  { key: "home" as const, href: "/#top", id: "top" },
-  { key: "about" as const, href: "/about/ru", id: "about" },
-  { key: "projects" as const, href: "/projects/ru", id: "projects" },
-  { key: "services" as const, href: "/#uslugi", id: "uslugi" },
-  { key: "partners" as const, href: "/#partners", id: "partners" },
-  { key: "contacts" as const, href: "/contacts/ru", id: "contacts" },
+type NavKey = "home" | "about" | "projects" | "services" | "partners" | "contacts";
+
+const navItems: { key: NavKey; page?: PageKey; anchor?: string }[] = [
+  { key: "home", page: "home" },
+  { key: "about", page: "about" },
+  { key: "projects", page: "projects" },
+  { key: "services", anchor: "uslugi" },
+  { key: "partners", anchor: "partners" },
+  { key: "contacts", page: "contacts" },
 ];
 
-export function Header() {
-  const { locale, t } = useLanguage();
-  const pathname = usePathname();
+export function navHref(item: (typeof navItems)[number], locale: Locale) {
+  return item.anchor ? homeAnchor(item.anchor, locale) : pagePath(item.page!, locale);
+}
+
+export function Header({ hero = false }: { hero?: boolean }) {
+  const { locale, page, t } = useLanguage();
   const { openContactPopup } = useContactPopup();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -56,14 +59,7 @@ export function Header() {
     };
   }, [open]);
 
-  const hasHero = ["/", "/ru", "/en", "/kz", "/about", "/about/ru", "/about/en", "/about/kz"].includes(pathname) ||
-    (pathname.startsWith("/projects/") && pathname !== "/projects/ru" && pathname !== "/projects/en" && pathname !== "/projects/kz") ||
-    Object.values(projectPaths).some((path) =>
-      pathname === path ||
-      pathname === path.replace(/\/ru$/, "/en") ||
-      pathname === path.replace(/\/ru$/, "/kz"),
-    );
-  const lightHeader = !hasHero || scrolled || !onHero;
+  const lightHeader = !hero || scrolled || !onHero;
 
   const linkClass = () =>
     `text-[14.4px] font-medium leading-[23px] transition-colors ${
@@ -83,7 +79,7 @@ export function Header() {
       }}
     >
       <div className={`header-shell tilda-container flex h-[72px] translate-y-[2px] items-center justify-between gap-2 min-[400px]:h-[84px] min-[400px]:gap-3 sm:h-[90px] sm:gap-4 ${lightHeader ? "header-shell-light" : "header-shell-hero"}`}>
-        <Link href={`/${locale}`} className="header-logo relative z-10 flex min-w-0 shrink-0 items-center gap-3">
+        <Link href={pagePath("home", locale)} className="header-logo relative z-10 flex min-w-0 shrink-0 items-center gap-3">
           <Image
             src={tmkImages.logo}
             alt={siteConfig.name}
@@ -96,7 +92,7 @@ export function Header() {
 
         <nav className="header-nav hidden items-center lg:flex">
           {navItems.map((item) => (
-            <a key={item.key} href={localizedHref(item.href, locale)} className={linkClass()}>
+            <a key={item.key} href={navHref(item, locale)} className={linkClass()}>
               {t.nav[item.key]}
             </a>
           ))}
@@ -108,9 +104,10 @@ export function Header() {
             style={{ borderColor: lightHeader ? "#c7cbd0" : "#ffffff66" }}
           >
             {locales.map((lang) => (
-              <Link
+              <a
                 key={lang}
-                href={localeSwitchHref(pathname, lang)}
+                href={pagePath(page, lang)}
+                hrefLang={lang === "kz" ? "kk" : lang}
                 className={`uppercase outline-none transition-colors ${
                   locale === lang
                     ? "text-gold"
@@ -120,7 +117,7 @@ export function Header() {
                 }`}
               >
                 {lang}
-              </Link>
+              </a>
             ))}
           </div>
           <div className={`header-contact hidden flex-col xl:flex ${lightHeader ? "mr-[42px] w-[184px]" : "mr-[6px] w-[208px]"}`}>
@@ -138,13 +135,14 @@ export function Header() {
 
         <div className="ml-auto flex items-center gap-2 min-[400px]:gap-3 lg:hidden">
           {locales.map((lang) => (
-            <Link
+            <a
               key={lang}
-              href={localeSwitchHref(pathname, lang)}
+              href={pagePath(page, lang)}
+                hrefLang={lang === "kz" ? "kk" : lang}
               className={`text-xs uppercase min-[400px]:text-sm ${locale === lang ? "text-gold" : lightHeader ? "text-navy/60" : "text-white/70"}`}
             >
               {lang}
-            </Link>
+            </a>
           ))}
         </div>
 
@@ -184,14 +182,14 @@ export function Header() {
                 <span className="absolute h-[2px] w-[25px] rotate-45 bg-navy" />
                 <span className="absolute h-[2px] w-[25px] -rotate-45 bg-navy" />
               </button>
-              <Link href={`/${locale}`} onClick={() => setOpen(false)} className="mt-[40px] block w-fit">
+              <Link href={pagePath("home", locale)} onClick={() => setOpen(false)} className="mt-[40px] block w-fit">
                 <Image src={tmkImages.logo} alt={siteConfig.name} width={123} height={60} className="h-[60px] w-auto" />
               </Link>
               <nav className="mt-[25px] flex flex-col gap-[14px]">
                 {navItems.map((item) => (
                   <a
                     key={item.key}
-                    href={localizedHref(item.href, locale)}
+                    href={navHref(item, locale)}
                     onClick={() => setOpen(false)}
                     className="text-[18px] font-medium leading-[23px] text-navy"
                   >
