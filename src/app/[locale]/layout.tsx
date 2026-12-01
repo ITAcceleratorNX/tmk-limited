@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 import { htmlLang, isLocale, locales } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
 import "../globals.css";
@@ -11,13 +11,12 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-/** Full Kazakh Cyrillic (ә, ғ, қ, ң, ө, ұ, ү, һ, і) — Gilroy misses these glyphs */
-const notoSans = Noto_Sans({
-  subsets: ["cyrillic", "cyrillic-ext", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-noto-sans",
-  display: "swap",
-});
+/**
+ * Noto Sans is self-hosted (public/fonts/noto-sans, @font-face in globals.css) so builds never
+ * depend on fonts.googleapis.com. It carries the Kazakh letters Gilroy lacks (ә, ғ, қ, ң, ө, ұ, ү, һ, і)
+ * and is the main face on /kz, so preload its Cyrillic files there.
+ */
+const notoKazakhFiles = ["/fonts/noto-sans/noto-sans-cyrillic.woff2", "/fonts/noto-sans/noto-sans-cyrillic-ext.woff2"];
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -41,9 +40,12 @@ export function generateStaticParams() {
 export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  if (locale === "kz") {
+    for (const href of notoKazakhFiles) preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
 
   return (
-    <html lang={htmlLang[locale]} className={`h-full ${notoSans.variable}${locale === "kz" ? " locale-kz" : ""}`}>
+    <html lang={htmlLang[locale]} className={`h-full${locale === "kz" ? " locale-kz" : ""}`}>
       <body className="min-h-full antialiased">{children}</body>
     </html>
   );
