@@ -45,6 +45,12 @@ curl -s -u login:pass https://test.tmk-limited.com/ | grep -c 'G-FRMRS7EX1W\|113
 - **Extra Space:** 12 фото склада с extraspace.kz в `public/images/tmk/extraspace/` — блок «Фото склада» на странице Valar Group и карточка на странице «Проекты».
 - **Нурлы-Тау** (3 фото) и **БЦ «Санкт-Петербург»** (фото 02) — с Wikimedia Commons, как в разделе 6 ТЗ. Нурлы-Тау 01 — CC0 (без подписи); Нурлы-Тау 02–03 — «Фото: Alexandru Panoiu, CC BY 2.0»; Санкт-Петербург 02 — «Фото: Agent026, CC BY 4.0». Подпись обязательна по лицензии, в галерее она ссылается на страницу фото на Commons. Данные — `credit` в `src/lib/workflow-offices.ts`.
 
+## SEO и GEO сверх ТЗ
+
+- `/llms.txt` — карта сайта для ИИ-ассистентов (llmstxt.org), собирается из тех же словарей, что и страницы (`src/app/llms.txt/route.ts`).
+- Разметка на Workflow: организация Workflow с 8 адресами (Place: название, адрес, класс, фото, ссылка), связана с холдингом через `parentOrganization`.
+- Разметка Service: форматы офисов Workflow, форматы хранения Extra Space, услуги TMK TechnoHorizon. В разметке только то, что видно на странице.
+
 ## Перенос на основной сайт (раздел 9 ТЗ)
 
 Сливать в `main` ровно утверждённый коммит. На основном сайте `NEXT_PUBLIC_SITE_ENV` не задаётся — счётчики включены, robots открыт, заявки идут в рабочую почту. Даты в `pageUpdatedAt` (`src/lib/seo.ts`) обновлять только при реальной смене текста страницы.

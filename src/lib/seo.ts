@@ -9,7 +9,8 @@ import {
   type Locale,
   type PageKey,
 } from "@/lib/i18n";
-import { companyLinks, siteConfig, tmkImages } from "@/lib/site";
+import { companyLinks, siteConfig, tmkImages, workflowContacts } from "@/lib/site";
+import { workflowOffices } from "@/lib/workflow-offices";
 
 /**
  * Date of the last real content change per page (sitemap lastmod).
@@ -95,14 +96,15 @@ export function organizationJsonLd(locale: Locale) {
     },
     sameAs: [siteConfig.instagram],
     subOrganization: [
-      { "@type": "Organization", name: t.companies.workflow.name, url: companyLinks.workflow.site },
+      { "@type": "Organization", "@id": companyId("workflow"), name: t.companies.workflow.name, url: companyLinks.workflow.site },
       {
         "@type": "Organization",
+        "@id": companyId("valar"),
         name: "Valar Group",
         brand: { "@type": "Brand", name: "Extra Space" },
         url: companyLinks.extraspace.site,
       },
-      { "@type": "Organization", name: "TMK TechnoHorizon", url: companyLinks.technohorizon.site },
+      { "@type": "Organization", "@id": companyId("technohorizon"), name: "TMK TechnoHorizon", url: companyLinks.technohorizon.site },
       { "@type": "Organization", name: "Qaitadan Creative Partners", sameAs: [companyLinks.qaitadan.site] },
     ],
   };
@@ -149,4 +151,92 @@ export function crumbsFor(locale: Locale, page: PageKey): Crumb[] {
     case "qaitadan":
       return [home, projects, { name: t.companies[page].name, page }];
   }
+}
+
+type CompanyPage = "workflow" | "valar" | "technohorizon";
+
+/** Stable @id of a holding company node (same in every language). */
+function companyId(company: CompanyPage) {
+  return `${siteConfig.url}${pagePath(company, "ru")}#organization`;
+}
+
+const holdingRef = () => ({ "@id": `${siteConfig.url}/#organization` });
+
+const city: Record<"almaty" | "astana", Record<Locale, string>> = {
+  almaty: { ru: "Алматы", kz: "Алматы", en: "Almaty" },
+  astana: { ru: "Астана", kz: "Астана", en: "Astana" },
+};
+
+/**
+ * Workflow with its 8 office locations (TZ 4.5): name, address, class, photo, link —
+ * only what the «Адреса» block shows on the page.
+ */
+export function workflowJsonLd(locale: Locale) {
+  const t = getTranslations(locale);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": companyId("workflow"),
+    name: t.companies.workflow.name,
+    description: t.companies.workflow.intro,
+    url: companyLinks.workflow.site,
+    telephone: workflowContacts.phoneDisplay,
+    sameAs: [workflowContacts.instagram],
+    parentOrganization: holdingRef(),
+    areaServed: [city.almaty[locale], city.astana[locale]],
+    location: workflowOffices.map((office) => {
+      const inAstana = office.address.ru.startsWith("Астана");
+      return {
+        "@type": "Place",
+        name: office.name[locale],
+        address: {
+          "@type": "PostalAddress",
+          // "Алматы, пр. Достык, 180" → street part after the city
+          streetAddress: office.address[locale].replace(/^(Алматы|Астана|Almaty|Astana),\s*/, "").replace(/,\s*(Almaty|Astana)$/, ""),
+          addressLocality: (inAstana ? city.astana : city.almaty)[locale],
+          addressCountry: "KZ",
+        },
+        ...(office.photos[0] ? { image: absoluteUrl(office.photos[0].src) } : {}),
+        ...(office.url ? { url: office.url } : {}),
+        ...(office.officeClass
+          ? {
+              additionalProperty: {
+                "@type": "PropertyValue",
+                name: t.workflow.offices.classLabel,
+                value: office.officeClass,
+              },
+            }
+          : {}),
+      };
+    }),
+  };
+}
+
+/**
+ * Service nodes for the formats/services listed on a company page (TZ 4.5–4.7).
+ * Block index: Workflow 1 = «Форматы офисов», Valar 0 = «Форматы хранения», TechnoHorizon 1 = «Услуги».
+ */
+export function servicesJsonLd(locale: Locale, company: CompanyPage) {
+  const t = getTranslations(locale);
+  const blockIndex: Record<CompanyPage, number> = { workflow: 1, valar: 0, technohorizon: 1 };
+  const block = t.companies[company].blocks[blockIndex[company]];
+  const areaServed: Partial<Record<CompanyPage, string[]>> = {
+    workflow: [city.almaty[locale], city.astana[locale]],
+    valar: [city.almaty[locale]],
+  };
+  const provider =
+    company === "valar"
+      ? { "@id": companyId("valar"), "@type": "Organization", name: "Valar Group", brand: { "@type": "Brand", name: "Extra Space" } }
+      : { "@id": companyId(company), "@type": "Organization", name: t.companies[company].name };
+
+  return block.items.map((item) => ({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: item.title,
+    description: item.text,
+    serviceType: block.heading,
+    provider,
+    ...(areaServed[company] ? { areaServed: areaServed[company] } : {}),
+    url: absoluteUrl(pagePath(company, locale)),
+  }));
 }
