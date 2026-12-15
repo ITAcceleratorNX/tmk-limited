@@ -15,8 +15,8 @@ const partnerLogos = [
   { name: "Highland Gold", logo: "/images/tmk/partners/highland-gold.png", width: "w-[135px]" },
   { name: "Bonduelle", logo: "/images/tmk/partners/bonduelle.png", width: "w-[135px]" },
   { name: "Magnum", logo: "/images/tmk/partners/magnum.png", width: "w-[135px]" },
-  { name: "Coca-Cola", logo: "/images/tmk/partners/coca-cola.png", width: "w-[135px]" },
-  { name: "Kcell", logo: "/images/tmk/partners/kcell.png", width: "w-[135px]" },
+  { name: "Coca-Cola", logo: "/images/tmk/partners/coca-cola.svg", width: "w-[135px]" },
+  { name: "Kcell", logo: "/images/tmk/partners/kcell.svg", width: "w-[135px]" },
 ];
 
 function PartnerCard({
