@@ -1,6 +1,6 @@
 import type { ExternalCompanyLink } from "@/lib/i18n/types";
 
-/** External link to a holding company's site/Instagram: new tab, tracked as click_company_site. */
+/** External link to a holding company's site: new tab, tracked as click_company_site. */
 export function CompanyLink({
   link,
   className,

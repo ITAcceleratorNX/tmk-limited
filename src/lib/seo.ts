@@ -9,7 +9,7 @@ import {
   type Locale,
   type PageKey,
 } from "@/lib/i18n";
-import { companyLinks, siteConfig, tmkImages, workflowContacts } from "@/lib/site";
+import { companyLinks, qaitadanSocials, siteConfig, tmkImages, workflowContacts } from "@/lib/site";
 import { workflowOffices } from "@/lib/workflow-offices";
 
 /**
@@ -17,13 +17,13 @@ import { workflowOffices } from "@/lib/workflow-offices";
  * Update the date when a page's text changes — not on every build.
  */
 export const pageUpdatedAt: Record<PageKey, string> = {
-  home: "2026-11-27",
-  about: "2026-11-27",
-  projects: "2026-11-27",
+  home: "2026-12-17",
+  about: "2026-12-17",
+  projects: "2026-12-17",
   workflow: "2026-11-27",
   valar: "2026-11-27",
   technohorizon: "2026-11-27",
-  qaitadan: "2026-11-27",
+  qaitadan: "2026-12-17",
   contacts: "2026-11-27",
   policy: "2026-11-27",
 };
@@ -77,7 +77,7 @@ export function organizationJsonLd(locale: Locale) {
     legalName: siteConfig.legal.nameLatin,
     alternateName: ["TMK Limited LLP", "ТМК Лимитед"],
     description:
-      "Казахстанский холдинг: коммерческая недвижимость (Workflow, Extra Space), IT-решения (TMK TechnoHorizon), маркетинг и продакшн (Qaitadan). Алматы и Астана.",
+      "Казахстанский холдинг: коммерческая недвижимость (Workflow, Extra Space), IT-решения (TMK TechnoHorizon), видеопродакшн (Qaitadan). Алматы и Астана.",
     url: `${siteConfig.url}/`,
     logo: `${siteConfig.url}${tmkImages.logo}`,
     email: siteConfig.email,
@@ -105,7 +105,12 @@ export function organizationJsonLd(locale: Locale) {
         url: companyLinks.extraspace.site,
       },
       { "@type": "Organization", "@id": companyId("technohorizon"), name: "TMK TechnoHorizon", url: companyLinks.technohorizon.site },
-      { "@type": "Organization", name: "Qaitadan Creative Partners", sameAs: [companyLinks.qaitadan.site] },
+      {
+        "@type": "Organization",
+        name: "Qaitadan Creative Partners",
+        url: companyLinks.qaitadan.site,
+        sameAs: [qaitadanSocials.instagram, qaitadanSocials.vimeo],
+      },
     ],
   };
 }

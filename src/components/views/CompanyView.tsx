@@ -26,12 +26,12 @@ function FeatureGrid({ block, tone }: { block: FeatureBlock; tone: "gray" | "whi
               className={`min-h-[185px] p-7 lg:min-h-[285px] lg:p-10 ${tone === "gray" ? "bg-white" : "bg-[#ecedf0]"}`}
             >
               <span className="text-[20px] text-gold">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="mt-4 text-[18px] text-navy lg:mt-[60px]">{feature.title}</h3>
-              {feature.text && <p className="mt-3 text-sm leading-[1.5] text-navy">{feature.text}</p>}
+              <h3 className="mt-4 text-[20px] leading-tight text-navy lg:mt-[60px] lg:text-[22px]">{feature.title}</h3>
+              {feature.text && <p className="mt-3 text-[16px] leading-[1.55] text-navy lg:text-[17px]">{feature.text}</p>}
             </div>
           ))}
         </div>
-        {block.note && <p className="mt-8 max-w-[860px] text-base leading-[1.55] text-navy">{block.note}</p>}
+        {block.note && <p className="mt-8 max-w-[860px] text-[17px] leading-[1.55] text-navy lg:text-[18px]">{block.note}</p>}
       </div>
     </section>
   );
@@ -50,7 +50,7 @@ export function CompanyView({ company, children }: { company: CompanyKey; childr
         <div className="tilda-container relative">
           <Breadcrumbs variant="hero" className="mb-[49px]" />
           <h1 className="max-w-[850px] text-[3rem] font-normal uppercase leading-[1.1] sm:text-[3.75rem]">{c.name}</h1>
-          <p className="mt-[27px] max-w-[660px] text-[17px] leading-[1.45]">{c.intro}</p>
+          <p className="mt-[27px] max-w-[700px] text-[19px] leading-[1.5] sm:text-[20px]">{c.intro}</p>
           {c.cta && (
             <CompanyLink link={c.cta} className="btn-primary mt-10 inline-flex h-[60px] items-center gap-3 px-8 text-base">
               {c.cta.label} <span aria-hidden>↗</span>
@@ -64,7 +64,7 @@ export function CompanyView({ company, children }: { company: CompanyKey; childr
           <div className="flex max-w-[545px] flex-col">
             <p className="section-label">{t.company.aboutLabel}</p>
             <h2 className="section-title mt-5">{t.company.aboutHeading}</h2>
-            <div className="mt-9 space-y-6 text-[16px] leading-[1.55] text-navy">
+            <div className="mt-9 space-y-6 text-[18px] leading-[1.55] text-navy lg:text-[19px]">
               {c.aboutParagraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -73,8 +73,8 @@ export function CompanyView({ company, children }: { company: CompanyKey; childr
               <div className="mt-auto grid grid-cols-1 gap-5 pt-14 sm:grid-cols-3">
                 {c.stats.map((stat) => (
                   <div key={stat.label}>
-                    <div className="text-[22px] text-gold lg:text-[26px]">{stat.value}</div>
-                    <p className="mt-3 text-[14px] leading-[1.5] text-navy">{stat.label}</p>
+                    <div className="text-[24px] text-gold lg:text-[28px]">{stat.value}</div>
+                    <p className="mt-3 text-[16px] leading-[1.5] text-navy lg:text-[17px]">{stat.label}</p>
                   </div>
                 ))}
               </div>

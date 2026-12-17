@@ -18,7 +18,7 @@ export interface DirectionBrand {
   name: string;
   /** Internal page of the company on this site. */
   page?: PageKey;
-  /** External site / Instagram of the company (tracked as click_company_site). */
+  /** External site of the company (tracked as click_company_site). */
   external?: ExternalCompanyLink;
 }
 
@@ -186,6 +186,15 @@ export interface Translations {
   extraspacePhotos: {
     label: string;
     heading: string;
+  };
+  qaitadanWorks: {
+    heading: string;
+    subtitle: string;
+    moreLabel: string;
+    items: Record<
+      "kolesa" | "krisha" | "tabys-pro" | "esentai-mall",
+      { title: string; caption: string; alt: string }
+    >;
   };
   contact: {
     title: string;

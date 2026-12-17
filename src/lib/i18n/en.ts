@@ -7,7 +7,7 @@ export const en: Translations = {
     home: {
       title: "TMK Limited - Almaty holding: real estate, IT, marketing",
       description:
-        "Kazakhstan holding TMK Limited: Workflow office rental, Extra Space storage, TMK TechnoHorizon IT solutions and Qaitadan marketing.",
+        "Kazakhstan holding TMK Limited: Workflow office rental, Extra Space storage, TMK TechnoHorizon IT solutions and Qaitadan video production.",
     },
     about: {
       title: "About TMK Limited: business lines, mission, company details",
@@ -35,9 +35,9 @@ export const en: Translations = {
         "Websites, platforms, mobile apps, automation and AI for business. Cases: Workflow, Extra Space, FIZTEX. A TMK Limited holding company.",
     },
     qaitadan: {
-      title: "Qaitadan Creative Partners - creative and production",
+      title: "Qaitadan Creative Partners - video production in Almaty",
       description:
-        "Creative concepts, strategy, scripts, production, digital communications and marketing. A TMK Limited holding company.",
+        "Full-cycle video production: commercials, brand films and documentaries. A TMK Limited holding company.",
     },
     contacts: {
       title: "TMK Limited contacts - Almaty, 10/1 Elebekov St.",
@@ -137,17 +137,21 @@ export const en: Translations = {
       },
       {
         id: "marketing",
-        title: "Digital marketing and content production",
+        title: "Video production",
         bullets: [
-          "Full-cycle digital agency with a professional production studio;",
-          "Social media management, commercial content and advertising campaigns;",
-          "Films, commercials and corporate video production.",
+          "Full-cycle production of audiovisual content;",
+          "Commercials, brand films and documentaries;",
+          "From idea and script to shoot and post-production.",
         ],
         brands: [
           {
             name: "Qaitadan Creative Partners",
             page: "qaitadan",
-            external: { label: "Instagram", href: companyLinks.qaitadan.site, company: "qaitadan" },
+            external: {
+              label: companyLinks.qaitadan.siteLabel,
+              href: companyLinks.qaitadan.site,
+              company: "qaitadan",
+            },
           },
         ],
         image: tmkImages.directions.marketing,
@@ -202,7 +206,7 @@ export const en: Translations = {
       {
         page: "qaitadan",
         title: "Qaitadan Creative Partners",
-        text: "Full-cycle creative solutions: from idea and visual concept to production, digital communications and marketing.",
+        text: "Full-cycle video production: commercials, brand films and documentaries.",
         image: "/images/tmk/directions/marketing.jpg",
         imageAlt: "Qaitadan Creative Partners production",
       },
@@ -223,7 +227,11 @@ export const en: Translations = {
           ".",
         ],
         ["IT - websites, platforms, apps and automation by ", { text: "TMK TechnoHorizon", page: "technohorizon" }, "."],
-        ["Marketing and production - creative agency ", { text: "Qaitadan Creative Partners", page: "qaitadan" }, "."],
+        [
+          "Video production - ",
+          { text: "Qaitadan Creative Partners", page: "qaitadan" },
+          ": commercials, brand films and documentaries.",
+        ],
         ["We operate in Almaty and Astana."],
       ],
     },
@@ -399,20 +407,18 @@ export const en: Translations = {
     },
     qaitadan: {
       name: "Qaitadan Creative Partners",
-      intro:
-        "Full-cycle creative solutions: from idea and visual concept to production, digital communications and marketing.",
+      intro: "Full-cycle production of audiovisual content: commercials, brand films and documentaries.",
       heroImage: "/images/tmk/projects/qaitadan-hero.png",
       aboutImage: "/images/tmk/projects/qaitadan-body.jpg",
       aboutAlt: "Qaitadan Creative Partners shoot",
-      cta: { label: "Qaitadan Instagram", href: companyLinks.qaitadan.site, company: "qaitadan" },
+      cta: { label: "Qaitadan website", href: companyLinks.qaitadan.site, company: "qaitadan" },
       aboutParagraphs: [
-        "A team of strategists, creatives and digital specialists creating strong communications and bold visual solutions.",
-        "We develop creative concepts, strategies and scripts, and create visual and digital products that work for business and make people love the brand.",
+        "Qaitadan is a full-cycle production studio in Almaty. We make commercials, brand films and documentaries where strategic business goals meet an authorial vision.",
       ],
       stats: [
         { value: "100+", label: "Clients" },
-        { value: "5 offices", label: "Astana, Almaty, Tashkent, Dushanbe, Istanbul" },
-        { value: "~100", label: "Specialists with 5+ years of experience" },
+        { value: "Almaty", label: "Kazakhstan" },
+        { value: "Full cycle", label: "from idea to post-production" },
       ],
       blocks: [
         {
@@ -420,16 +426,16 @@ export const en: Translations = {
           heading: "Our services",
           items: [
             {
-              title: "Full cycle",
-              text: "From idea and visual concept to production, digital communications and marketing.",
+              title: "Idea and strategy",
+              text: "Business and audience analysis, the idea, dramaturgy and visual language of the project.",
             },
             {
-              title: "Development",
-              text: "Creative concepts, strategic communications, scripts, visual and digital products.",
+              title: "Production",
+              text: "Budget and timeline, crew, locations, casting and the shoot with producer supervision.",
             },
             {
-              title: "Support",
-              text: "After the project we respond quickly to new client tasks and are ready to scale the project.",
+              title: "Post-production",
+              text: "Editing, graphics, colour grading, sound and delivery of the final materials.",
             },
           ],
         },
@@ -468,6 +474,33 @@ export const en: Translations = {
   extraspacePhotos: {
     label: "Photos",
     heading: "Extra Space storage photos",
+  },
+  qaitadanWorks: {
+    heading: "Work",
+    subtitle: "Commercials and brand films for companies that compete on quality",
+    moreLabel: "More projects on Vimeo",
+    items: {
+      kolesa: {
+        title: "Kolesa.kz",
+        caption: "30th Anniversary",
+        alt: "Kolesa.kz, 30th Anniversary - Qaitadan video",
+      },
+      krisha: {
+        title: "Krisha.kz",
+        caption: "30th Anniversary",
+        alt: "Krisha.kz, 30th Anniversary - Qaitadan video",
+      },
+      "tabys-pro": {
+        title: "Tabys Pro",
+        caption: "",
+        alt: "Tabys Pro - Qaitadan video",
+      },
+      "esentai-mall": {
+        title: "Esentai Mall",
+        caption: "",
+        alt: "Esentai Mall - Qaitadan video",
+      },
+    },
   },
   contact: {
     title: "Leave a request",

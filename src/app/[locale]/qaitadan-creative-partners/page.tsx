@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/PageShell";
 import { CompanyView } from "@/components/views/CompanyView";
+import { QaitadanWorks } from "@/components/views/QaitadanWorks";
 import { resolveLocale } from "@/lib/page";
 import { breadcrumbJsonLd, crumbsFor, pageMetadata } from "@/lib/seo";
 
@@ -13,7 +14,9 @@ export default async function Page({ params }: PageProps<"/[locale]/qaitadan-cre
   return (
     <PageShell locale={locale} page="qaitadan" hero>
       <JsonLd data={breadcrumbJsonLd(locale, crumbsFor(locale, "qaitadan"))} />
-      <CompanyView company="qaitadan" />
+      <CompanyView company="qaitadan">
+        <QaitadanWorks />
+      </CompanyView>
     </PageShell>
   );
 }

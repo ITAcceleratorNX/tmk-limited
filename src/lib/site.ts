@@ -28,7 +28,13 @@ export const companyLinks = {
   workflow: { site: "https://tmk-workflow.kz/", siteLabel: "tmk-workflow.kz" },
   extraspace: { site: "https://extraspace.kz/", siteLabel: "extraspace.kz" },
   technohorizon: { site: "https://tmk-technohorizon.kz/", siteLabel: "tmk-technohorizon.kz" },
-  qaitadan: { site: "https://www.instagram.com/qaitadan/", siteLabel: "Instagram" },
+  qaitadan: { site: "https://qaitadan.com/", siteLabel: "qaitadan.com" },
+} as const;
+
+/** Qaitadan social profiles for Organization sameAs (site URL lives in companyLinks). */
+export const qaitadanSocials = {
+  instagram: "https://www.instagram.com/qaitadan/",
+  vimeo: "https://vimeo.com/qaitadan",
 } as const;
 
 export type CompanyKey = keyof typeof companyLinks;

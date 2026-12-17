@@ -11,7 +11,7 @@ export const ru: Translations = {
     home: {
       title: "TMK Limited - холдинг из Алматы: недвижимость, IT, маркетинг",
       description:
-        "Казахстанский холдинг TMK Limited: аренда офисов Workflow, хранение вещей Extra Space, IT-решения TMK TechnoHorizon и маркетинг Qaitadan.",
+        "Казахстанский холдинг TMK Limited: аренда офисов Workflow, хранение вещей Extra Space, IT-решения TMK TechnoHorizon и видеопродакшн Qaitadan.",
     },
     about: {
       title: "О холдинге TMK Limited: направления, миссия, реквизиты",
@@ -39,9 +39,9 @@ export const ru: Translations = {
         "Сайты, платформы, мобильные приложения, автоматизация и AI для бизнеса. Кейсы: Workflow, Extra Space, FIZTEX. Компания холдинга TMK Limited.",
     },
     qaitadan: {
-      title: "Qaitadan Creative Partners - креатив и продакшн",
+      title: "Qaitadan Creative Partners - видеопродакшн в Алматы",
       description:
-        "Креативные концепции, стратегии, сценарии, продакшн, digital-коммуникации и маркетинг. Компания холдинга TMK Limited.",
+        "Видеопроизводство полного цикла: реклама, имиджевые и документальные фильмы. Компания холдинга TMK Limited.",
     },
     contacts: {
       title: "Контакты TMK Limited - Алматы, ул. Елебекова, 10/1",
@@ -141,17 +141,21 @@ export const ru: Translations = {
       },
       {
         id: "marketing",
-        title: "Цифровой маркетинг и производство контента",
+        title: "Видеопродакшн",
         bullets: [
-          "Полноцикловое digital-агентство с профессиональной продакшн-студией;",
-          "Ведение соцсетей, создание коммерческого контента и рекламных кампаний;",
-          "Производство фильмов, рекламных роликов и корпоративного видео.",
+          "Полный цикл производства аудиовизуального контента;",
+          "Реклама, имиджевые видео и документальные фильмы;",
+          "От идеи и сценария до съёмок и постпродакшна.",
         ],
         brands: [
           {
             name: "Qaitadan Creative Partners",
             page: "qaitadan",
-            external: { label: "Instagram", href: companyLinks.qaitadan.site, company: "qaitadan" },
+            external: {
+              label: companyLinks.qaitadan.siteLabel,
+              href: companyLinks.qaitadan.site,
+              company: "qaitadan",
+            },
           },
         ],
         image: tmkImages.directions.marketing,
@@ -206,7 +210,7 @@ export const ru: Translations = {
       {
         page: "qaitadan",
         title: "Qaitadan Creative Partners",
-        text: "Полный цикл креативных решений: от разработки идеи и визуальной концепции до продакшна, digital-коммуникаций и маркетинга.",
+        text: "Видеопродакшн полного цикла: реклама, имиджевые видео и документальные фильмы.",
         image: "/images/tmk/directions/marketing.jpg",
         imageAlt: "Продакшн Qaitadan Creative Partners",
       },
@@ -228,9 +232,9 @@ export const ru: Translations = {
         ],
         ["IT - сайты, платформы, приложения и автоматизация ", { text: "TMK TechnoHorizon", page: "technohorizon" }, "."],
         [
-          "Маркетинг и продакшн - креативное агентство ",
+          "Видеопродакшн - ",
           { text: "Qaitadan Creative Partners", page: "qaitadan" },
-          ".",
+          ": реклама, имиджевые и документальные фильмы.",
         ],
         ["Работаем в Алматы и Астане."],
       ],
@@ -416,20 +420,18 @@ export const ru: Translations = {
     },
     qaitadan: {
       name: "Qaitadan Creative Partners",
-      intro:
-        "Полный цикл креативных решений: от разработки идеи и визуальной концепции до продакшна, digital-коммуникаций и маркетинга.",
+      intro: "Полный цикл производства аудиовизуального контента: реклама, имиджевые видео и документальные фильмы.",
       heroImage: "/images/tmk/projects/qaitadan-hero.png",
       aboutImage: "/images/tmk/projects/qaitadan-body.jpg",
       aboutAlt: "Съёмка Qaitadan Creative Partners",
-      cta: { label: "Instagram Qaitadan", href: companyLinks.qaitadan.site, company: "qaitadan" },
+      cta: { label: "Сайт Qaitadan", href: companyLinks.qaitadan.site, company: "qaitadan" },
       aboutParagraphs: [
-        "Команда стратегов, креаторов и цифровых специалистов, создающая сильные коммуникации и яркие визуальные решения.",
-        "Мы разрабатываем креативные концепции, продумываем стратегии, пишем сценарии, создаём визуальные и цифровые продукты, которые работают на бизнес и влюбляют в бренд.",
+        "Qaitadan - продакшн-студия полного цикла в Алматы. Снимаем рекламу, имиджевые видео и документальные фильмы на стыке стратегических задач бизнеса и авторского видения.",
       ],
       stats: [
         { value: "более 100", label: "Клиентов" },
-        { value: "5 филиалов", label: "Астана, Алматы, Ташкент, Душанбе, Стамбул" },
-        { value: "около 100", label: "Специалисты с опытом более 5 лет" },
+        { value: "Алматы", label: "Казахстан" },
+        { value: "Полный цикл", label: "от идеи до постпродакшна" },
       ],
       blocks: [
         {
@@ -437,16 +439,16 @@ export const ru: Translations = {
           heading: "Наши услуги",
           items: [
             {
-              title: "Полный цикл",
-              text: "От разработки идеи и визуальной концепции до продакшна, digital-коммуникаций и маркетинга.",
+              title: "Идея и стратегия",
+              text: "Анализ бизнеса и аудитории, идея, драматургия и визуальный язык проекта.",
             },
             {
-              title: "Разработка",
-              text: "Создаём креативные концепции, стратегические коммуникации, сценарии, визуальные и цифровые продукты.",
+              title: "Производство",
+              text: "Бюджет и сроки, команда, локации, кастинг и съёмки с продюсерским сопровождением.",
             },
             {
-              title: "Поддержка",
-              text: "После завершения проекта оперативно реагируем на новые задачи клиента и готовы масштабировать проект.",
+              title: "Постпродакшн",
+              text: "Монтаж, графика, цветокоррекция, звук и передача готовых материалов.",
             },
           ],
         },
@@ -485,6 +487,33 @@ export const ru: Translations = {
   extraspacePhotos: {
     label: "Фото",
     heading: "Фото склада Extra Space",
+  },
+  qaitadanWorks: {
+    heading: "Работы",
+    subtitle: "Рекламные и имиджевые проекты для брендов, которые конкурируют качеством",
+    moreLabel: "Больше работ на Vimeo",
+    items: {
+      kolesa: {
+        title: "Kolesa.kz",
+        caption: "30 лет",
+        alt: "Kolesa.kz, 30 лет - видео Qaitadan",
+      },
+      krisha: {
+        title: "Krisha.kz",
+        caption: "30 лет",
+        alt: "Krisha.kz, 30 лет - видео Qaitadan",
+      },
+      "tabys-pro": {
+        title: "Tabys Pro",
+        caption: "",
+        alt: "Tabys Pro - видео Qaitadan",
+      },
+      "esentai-mall": {
+        title: "Esentai Mall",
+        caption: "",
+        alt: "Esentai Mall - видео Qaitadan",
+      },
+    },
   },
   contact: {
     title: "Оставьте заявку",
